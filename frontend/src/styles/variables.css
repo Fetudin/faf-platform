@@ -1,0 +1,44 @@
+:root {
+  /* brand */
+  --primary: #0B5ED7;
+  --primary-dark: #0A4DB0;
+  --primary-light: #E7F0FD;
+  --accent: #00A6C8;
+
+  /* neutrals */
+  --bg: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+
+  /* status */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --info: #0284C7;
+
+  /* type */
+  --font-latin: "Inter", system-ui, sans-serif;
+  --font-amharic: "Noto Sans Ethiopic", sans-serif;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 18px; --fs-xl: 24px; --fs-2xl: 32px; --fs-3xl: 48px;
+
+  /* spacing (4px grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
+
+  /* shape and motion */
+  --radius-input: 6px; --radius-card: 10px; --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.08);
+  --shadow-md: 0 8px 24px rgba(15,23,42,.12);
+  --transition: 150ms ease-out;
+
+  /* layout */
+  --sidebar-w: 256px; --topbar-h: 60px; --container: 1200px;
+}
+
+[data-theme="dark"] {
+  --bg: #0B1220; --bg-muted: #111A2E; --text: #F1F5F9; --text-muted: #94A3B8;
+  --border: #1E293B; --primary: #3B82F6; --primary-light: #14233F;
+}
+
+@media (prefers-reduced-motion: reduce) { :root { --transition: 0ms; } }
