@@ -1,0 +1,53 @@
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet } from 'react-router-dom';
+import { FiMenu, FiMoon, FiSun, FiLogOut, FiExternalLink } from 'react-icons/fi';
+import { useAuth } from '../../context/AuthContext';
+import { visibleMenu } from '../../config/menu';
+
+export default function AppLayout() {
+  const { user, has, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(localStorage.getItem('faf_theme') || 'light');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('faf_theme', theme);
+  }, [theme]);
+
+  const menu = visibleMenu(has);
+
+  return (
+    <div className="app">
+      <div className={`backdrop ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
+      <aside className={`sidebar ${open ? 'open' : ''}`}>
+        <div className="brand">FAF <span>Platform</span></div>
+        <nav className="nav" aria-label="Main">
+          {menu.map((it, i) =>
+            it.section ? (
+              <div key={`s${i}`} className="nav-section">{it.section}</div>
+            ) : (
+              <NavLink key={it.to} to={it.to} end={it.end} onClick={() => setOpen(false)}>
+                <it.icon /> {it.label}
+              </NavLink>
+            )
+          )}
+        </nav>
+      </aside>
+
+      <div className="main">
+        <header className="topbar">
+          <button className="btn btn-icon menu-btn" onClick={() => setOpen(true)} aria-label="Open menu"><FiMenu /></button>
+          <a href="/" target="_blank" rel="noreferrer" className="muted"><FiExternalLink /> View website</a>
+          <div className="topbar-right">
+            <button className="btn btn-icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">
+              {theme === 'dark' ? <FiSun /> : <FiMoon />}
+            </button>
+            <span><strong>{user.fullName}</strong></span>
+            <button className="btn btn-sm" onClick={logout}><FiLogOut /> Logout</button>
+          </div>
+        </header>
+        <main className="content"><Outlet /></main>
+      </div>
+    </div>
+  );
+}

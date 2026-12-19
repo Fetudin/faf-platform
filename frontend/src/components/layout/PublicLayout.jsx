@@ -1,0 +1,82 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi';
+import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
+import { SiteProvider, useSite } from '../../context/SiteContext';
+import { safeUrl } from '../../lib/tr';
+
+const NAV = [['/', 'home', true], ['/about', 'about'], ['/products', 'products'], ['/projects', 'projects'], ['/news', 'news'], ['/careers', 'careers'], ['/distributors', 'distributors'], ['/contact', 'contact']];
+
+function Shell() {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const site = useSite();
+  const loc = useLocation();
+  const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(localStorage.getItem('faf_theme') || 'light');
+  const [cookie, setCookie] = useState(!!localStorage.getItem('faf_cookie'));
+
+  useEffect(() => { window.scrollTo(0, 0); setOpen(false); }, [loc.pathname]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('faf_theme', theme); }, [theme]);
+
+  const wa = (site['site.whatsapp'] || '').replace(/\D/g, '');
+  const tg = (site['site.telegram'] || '').replace(/[^A-Za-z0-9_]/g, '');
+  const company = site['company.name'] || 'FAF Sanitary Manufacturing PLC';
+  const socials = [['Facebook', safeUrl(site['site.facebook'])], ['LinkedIn', safeUrl(site['site.linkedin'])], ['Instagram', safeUrl(site['site.instagram'])]].filter((s) => s[1]);
+
+  return (
+    <div className="pub">
+      <header className="pub-header">
+        <div className="pub-container">
+          <Link to="/" className="pub-logo">FAF <span>Sanitary</span></Link>
+          <nav className={`pub-nav ${open ? 'open' : ''}`} aria-label="Main">
+            {NAV.map(([to, key, end]) => <NavLink key={to} to={to} end={end}>{t(`nav.${key}`)}</NavLink>)}
+          </nav>
+          <div className="pub-actions">
+            <Link to="/become-a-distributor" className="btn btn-primary btn-sm pub-cta">{t('nav.become')}</Link>
+            <button className="btn btn-sm" onClick={() => i18n.changeLanguage(lang === 'am' ? 'en' : 'am')} aria-label="Change language">{lang === 'am' ? 'EN' : 'አማ'}</button>
+            <button className="btn btn-sm btn-icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">{theme === 'dark' ? <FiSun /> : <FiMoon />}</button>
+            <Link to="/login" className="btn btn-sm pub-login">{t('nav.login')}</Link>
+            <button className="btn btn-sm btn-icon pub-burger" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
+          </div>
+        </div>
+      </header>
+
+      <main style={{ flex: 1 }}><Outlet /></main>
+
+      <footer className="pub-footer">
+        <div className="pub-container pub-footer-grid">
+          <div><div className="pub-logo" style={{ color: '#fff' }}>FAF <span>Sanitary</span></div>
+            <p>{site[`site.tagline_${lang}`] || site['site.tagline_en']}</p>
+            {site['company.address'] && <p>{site['company.address']}</p>}
+            {site['company.phone'] && <p><a href={`tel:${site['company.phone']}`}>{site['company.phone']}</a></p>}
+            {site['company.email'] && <p><a href={`mailto:${site['company.email']}`}>{site['company.email']}</a></p>}</div>
+          <div><h3>{t('footer.links')}</h3>
+            {NAV.slice(1).map(([to, key]) => <Link key={to} to={to}>{t(`nav.${key}`)}</Link>)}
+            <Link to="/faq">{t('nav.faq')}</Link></div>
+          <div><h3>{t('footer.legal')}</h3>
+            <Link to="/privacy">{t('footer.privacy')}</Link><Link to="/terms">{t('footer.terms')}</Link>
+            {socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n}</a>)}</div>
+        </div>
+        <div className="pub-container pub-copy">&copy; {new Date().getFullYear()} {company}. {t('footer.rights')}</div>
+      </footer>
+
+      <div className="pub-float">
+        {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="pub-fab wa" aria-label="WhatsApp"><FaWhatsapp size={26} /></a>}
+        {tg && <a href={`https://t.me/${tg}`} target="_blank" rel="noreferrer" className="pub-fab tg" aria-label="Telegram"><FaTelegramPlane size={24} /></a>}
+      </div>
+
+      {!cookie && (
+        <div className="pub-cookie" role="dialog" aria-label="Cookies">
+          <span>{t('cookie.text')}</span>
+          <button className="btn btn-primary btn-sm" onClick={() => { localStorage.setItem('faf_cookie', '1'); setCookie(true); }}>{t('cookie.ok')}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function PublicLayout() {
+  return <SiteProvider><Shell /></SiteProvider>;
+}

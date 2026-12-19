@@ -44,6 +44,20 @@ api.use('/roles', roles);
 api.use('/permissions', roles.permissionsRouter);
 api.use('/audit-logs', require('./modules/audit/audit.routes'));
 api.use('/settings', require('./modules/settings/settings.routes'));
+api.use('/files', require('./modules/files/files.routes'));
+api.use('/cms', require('./modules/cms/cms.routes'));
+api.use('/public', require('./modules/public/public.routes'));
+api.use('/notifications', require('./modules/notifications/notifications.routes'));
+api.use('/lookup', require('./modules/lookups/lookups.routes'));
+api.use('/inventory', require('./modules/inventory/inventory.routes'));
+api.use('/production', require('./modules/production/production.routes'));
+api.use('/quality', require('./modules/quality/quality.routes'));
+api.use('/procurement', require('./modules/procurement/procurement.routes'));
+api.use('/sales', require('./modules/sales/sales.routes'));
+api.use('/sales-summary', require('./modules/sales/sales.summary'));
+api.use('/distributors', require('./modules/distributors/distributors.routes'));
+api.use('/finance', require('./modules/finance/finance.routes'));
+api.use('/reports', require('./modules/reports/reports.routes'));
 
 app.use('/api/v1', api);
 

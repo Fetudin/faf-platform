@@ -10,6 +10,10 @@ const schema = z.object({
   ENCRYPTION_KEY: z.string().regex(/^[0-9a-fA-F]{64}$/, 'ENCRYPTION_KEY must be 64 hex characters'),
   CLIENT_URL: z.string().default('http://localhost:5173'),
   CRON_SECRET: z.string().optional(),
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
+  RECAPTCHA_SECRET: z.string().optional(),
 });
 
 const parsed = schema.safeParse(process.env);

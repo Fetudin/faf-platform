@@ -1,0 +1,34 @@
+const prisma = require('../../utils/prisma');
+
+async function notifyUsers(userIds, { title, body, link }) {
+  try {
+    const ids = [...new Set(userIds.filter(Boolean))];
+    if (!ids.length) return;
+    await prisma.notification.createMany({ data: ids.map((userId) => ({ userId, title, body, link })) });
+  } catch (e) {
+    console.error('Notification failed:', e.message);
+  }
+}
+
+// Every active staff user who holds the permission (Super Admin always included)
+async function notifyPermission(module, action, payload) {
+  try {
+    const users = await prisma.user.findMany({
+      where: {
+        isActive: true, deletedAt: null, type: 'STAFF',
+        roles: { some: { role: { OR: [{ name: 'Super Admin' }, { permissions: { some: { permission: { module, action } } } }] } } },
+      },
+      select: { id: true },
+    });
+    await notifyUsers(users.map((u) => u.id), payload);
+  } catch (e) {
+    console.error('Notification failed:', e.message);
+  }
+}
+
+async function notifyDistributor(distributorId, payload) {
+  if (!distributorId) return;
+  const users = await prisma.user.findMany({ where: { distributorId, isActive: true, deletedAt: null }, select: { id: true } });
+  await notifyUsers(users.map((u) => u.id), payload);
+}
+module.exports = { notifyUsers, notifyPermission, notifyDistributor };

@@ -1,0 +1,10 @@
+const { z } = require('zod');
+exports.uuid = z.string().uuid();
+exports.qty = z.coerce.number().positive().max(1e9);
+exports.money = z.coerce.number().min(0).max(1e11);
+exports.pct = z.coerce.number().min(0).max(100);
+exports.str = (max, min = 0) => z.string().trim().min(min).max(max);
+exports.optStr = (max) => z.string().trim().max(max).transform((v) => v || null).nullable().optional();
+exports.dateOpt = z.union([z.literal('').transform(() => null), z.null(), z.coerce.date()]).optional();
+exports.mk = (shape) => ({ create: z.object(shape), update: z.object(shape).partial() });
+exports.comment = z.object({ comment: z.string().trim().max(300).optional() });
