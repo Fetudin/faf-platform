@@ -32,7 +32,7 @@ import NewsDetail from './pages/public/NewsDetail';
 import Careers from './pages/public/Careers';
 import JobDetail from './pages/public/JobDetail';
 import BecomeDistributor from './pages/public/BecomeDistributor';
-import Distributors from './pages/public/Distributors';
+import PublicDistributors from './pages/public/Distributors';
 import Contact from './pages/public/Contact';
 import Faq from './pages/public/Faq';
 
@@ -54,7 +54,7 @@ export default function App() {
         <Route path="careers" element={<Careers />} />
         <Route path="careers/:slug" element={<JobDetail />} />
         <Route path="become-a-distributor" element={<BecomeDistributor />} />
-        <Route path="distributors" element={<Distributors />} />
+        <Route path="distributors" element={<PublicDistributors />} />
         <Route path="contact" element={<Contact />} />
         <Route path="faq" element={<Faq />} />
       </Route>
