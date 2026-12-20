@@ -21,7 +21,7 @@ router.get('/products', anyOf(...OPS), asyncHandler(async (req, res) => {
 }));
 
 const defs = {
-  warehouses: { mods: ['inventory', 'production', 'procurement', 'sales', 'logistics'], run: () => prisma.warehouse.findMany({ where: { isActive: true }, select: { id: true, code: true, name: true }, orderBy: { code: 'asc' } }) },
+  warehouses: { mods: ['inventory', 'production', 'procurement', 'sales', 'logistics', 'maintenance'], run: () => prisma.warehouse.findMany({ where: { isActive: true }, select: { id: true, code: true, name: true }, orderBy: { code: 'asc' } }) },
   suppliers: { mods: ['procurement', 'finance'], run: () => prisma.supplier.findMany({ where: { deletedAt: null, isActive: true }, select: { id: true, name: true }, orderBy: { name: 'asc' } }) },
   customers: { mods: ['sales', 'finance'], run: () => prisma.customer.findMany({ where: { deletedAt: null }, select: { id: true, code: true, name: true }, orderBy: { name: 'asc' } }) },
   distributors: { mods: ['sales', 'finance'], run: () => prisma.distributor.findMany({ where: { deletedAt: null, isActive: true }, select: { id: true, code: true, name: true }, orderBy: { name: 'asc' } }) },

@@ -18,6 +18,7 @@ import Inventory from './pages/admin/Inventory';
 import Warehouse3D from './pages/admin/Warehouse3D';
 import Overview from './pages/admin/Overview';
 import { erpRoutes } from './pages/erp/ErpRoutes';
+import MySpace from './pages/staff/MySpace';
 import CrudPage from './pages/admin/cms/CrudPage';
 import { RESOURCES } from './pages/admin/cms/resources';
 import InboxPage from './pages/admin/cms/InboxPage';
@@ -81,6 +82,7 @@ export default function App() {
         {Object.entries(INBOXES).map(([key, config]) => (
           <Route key={key} path={`cms/${key}`} element={cms('cms:VIEW', <InboxPage key={key} config={config} />)} />
         ))}
+        <Route path="my-space" element={cms('my_space:VIEW', <MySpace />)} />
         {erpRoutes()}
         <Route path="cms/site-settings" element={cms('cms:VIEW', <SiteSettings />)} />
       </Route>

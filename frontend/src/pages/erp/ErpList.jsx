@@ -55,7 +55,7 @@ export default function ErpList({ config }) {
   };
   const submitForm = async (vals) => {
     const body = form.def.build ? form.def.build(vals, form.row) : vals;
-    await api.post(form.def.endpoint(form.row), body);
+    await api[form.def.method || 'post'](form.def.endpoint(form.row), body);
     toast.success('Saved');
     load();
   };
