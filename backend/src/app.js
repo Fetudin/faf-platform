@@ -63,6 +63,9 @@ api.use('/me', require('./modules/hr/me.routes'));
 api.use('/maintenance', require('./modules/maintenance/maintenance.routes'));
 api.use('/logistics', require('./modules/logistics/logistics.routes'));
 api.use('/internal', require('./modules/internal/internal.routes'));
+api.use('/portal', require('./modules/portal/portal.routes'));
+api.use('/requests', require('./modules/requests/requests.routes'));
+api.use('/onboarding', require('./modules/onboarding/onboarding.routes'));
 api.use('/reports', require('./modules/reports/reports.routes'));
 
 app.use('/api/v1', api);
