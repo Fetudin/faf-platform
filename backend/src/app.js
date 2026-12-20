@@ -57,6 +57,12 @@ api.use('/sales', require('./modules/sales/sales.routes'));
 api.use('/sales-summary', require('./modules/sales/sales.summary'));
 api.use('/distributors', require('./modules/distributors/distributors.routes'));
 api.use('/finance', require('./modules/finance/finance.routes'));
+api.use('/lookup', require('./modules/lookups/lookups2.routes'));
+api.use('/hr', require('./modules/hr/hr.routes'));
+api.use('/me', require('./modules/hr/me.routes'));
+api.use('/maintenance', require('./modules/maintenance/maintenance.routes'));
+api.use('/logistics', require('./modules/logistics/logistics.routes'));
+api.use('/internal', require('./modules/internal/internal.routes'));
 api.use('/reports', require('./modules/reports/reports.routes'));
 
 app.use('/api/v1', api);
