@@ -43,4 +43,26 @@ router.post('/applications/:id/approve', authorize('distributors', 'APPROVE'), v
   res.status(201).json({ data: { distributorId: result.id, code: result.code, email, message: 'Account created. A set-password link was queued for email.' } });
 }));
 
+const { parsePagination, pageMeta } = require('../../utils/pagination');
+const { pagingShape } = require('../../utils/schemas');
+const AS = ['NEW', 'REVIEWING', 'SHORTLISTED', 'APPROVED', 'REJECTED', 'HIRED'];
+
+router.get('/applications', authorize('distributors', 'VIEW'), validate({ query: z.object({ ...pagingShape, status: z.enum(AS).optional() }) }), asyncHandler(async (req, res) => {
+  const paging = parsePagination(req.query);
+  const where = req.query.status ? { status: req.query.status } : {};
+  const [total, rows] = await Promise.all([
+    prisma.distributorApplication.count({ where }),
+    prisma.distributorApplication.findMany({ where, orderBy: { createdAt: 'desc' }, skip: paging.skip, take: paging.limit }),
+  ]);
+  res.json({ data: rows, meta: pageMeta(total, paging) });
+}));
+
+router.post('/applications/:id/reject', authorize('distributors', 'APPROVE'), validate({ params: idParam, body: z.object({ comment: z.string().trim().max(500).optional() }) }), asyncHandler(async (req, res) => {
+  const a = await prisma.distributorApplication.findUnique({ where: { id: req.params.id } });
+  if (!a) throw ApiError.notFound('Application not found');
+  if (a.status === 'APPROVED') throw ApiError.badRequest('This application is already approved');
+  await prisma.distributorApplication.update({ where: { id: a.id }, data: { status: 'REJECTED', reviewedById: req.user.id, decisionNote: req.body.comment || null } });
+  await record(req, { action: 'REJECT_APPLICATION', entity: 'DistributorApplication', entityId: a.id, after: { comment: req.body.comment } });
+  res.json({ data: { ok: true } });
+}));
 module.exports = router;

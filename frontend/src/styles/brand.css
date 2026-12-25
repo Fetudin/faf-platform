@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+/* FAF brand: forest green, cream, gold. Public website only, light mode. */
+html:not([data-theme="dark"]) .pub {
+  --primary: #173D2B; --primary-dark: #10291E; --primary-light: #E6EEE8;
+  --accent: #C9A34A; --bg: #FBF5EA; --bg-muted: #F5E9D5;
+  --text: #26301C; --text-muted: #6B705C; --border: #E6D8BD;
+  background: var(--bg-muted);
+}
+.pub .pub-logo, .pub .pub-feature h3 { color: var(--primary); }
+.pub .pub-logo span { color: var(--accent); }
+.pub h1, .pub h2, .pub .pub-section .title, .pub .pub-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
+.pub .pub-section .title { font-size: 34px; }
+.pub .pub-hero { background: linear-gradient(135deg, #173D2B, #10291E); border-bottom-left-radius: 48px 36px; border-bottom-right-radius: 48px 36px; }
+.pub .pub-hero p { opacity: .9; }
+.pub .btn-primary { background: #C9A34A; border-color: #C9A34A; color: #26301C; font-weight: 600; border-radius: 999px; padding: 10px 20px; }
+.pub .btn-primary:hover:not(:disabled) { background: #B8913A; border-color: #B8913A; }
+.pub .pub-header { background: rgba(251,245,234,.92); backdrop-filter: blur(8px); }
+.pub .pub-nav a:hover, .pub .pub-nav a.active { background: var(--primary-light); color: var(--primary); }
+.pub .pub-card { border-radius: 18px; box-shadow: 0 2px 10px rgba(38,48,28,.07); }
+.pub .pub-card:hover { box-shadow: 0 16px 34px rgba(38,48,28,.16); }
+.pub .pub-card img { transition: transform .6s ease; } .pub .pub-card:hover img { transform: scale(1.04); }
+.pub .pub-card { overflow: hidden; }
+.pub .pub-ph { background: #EADFC8; color: var(--primary); }
+.pub .pub-chip.on { background: var(--primary); border-color: var(--primary); }
+.pub .pub-cta-band { background: linear-gradient(135deg, #173D2B, #10291E); border-top-left-radius: 48px 36px; border-top-right-radius: 48px 36px; }
+.pub .pub-cta-band .btn { background: #C9A34A; color: #26301C; border-color: #C9A34A; border-radius: 999px; }
+.pub .pub-footer { background: #10291E; color: #D9D2BE; }
+.pub .pub-footer a { color: #D9D2BE; } .pub .pub-footer a:hover { color: #C9A34A; }
+.pub-section, .pub-card, .pub-feature { animation: brandFade .7s both; }
+@keyframes brandFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pub-section, .pub-card, .pub-feature { animation: none; } }

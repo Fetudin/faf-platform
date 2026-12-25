@@ -5,6 +5,7 @@ import PublicLayout from './components/layout/PublicLayout';
 import { RequirePerm } from './components/common/PermissionGate';
 import Login from './pages/auth/Login';
 import ForgotPassword from './pages/auth/ForgotPassword';
+import Register from './pages/auth/Register';
 import ResetPassword from './pages/auth/ResetPassword';
 import StaffHome from './pages/staff/Home';
 import Profile from './pages/staff/Profile';
@@ -12,12 +13,25 @@ import Users from './pages/admin/Users';
 import Roles from './pages/admin/Roles';
 import AuditLog from './pages/admin/AuditLog';
 import Settings from './pages/admin/Settings';
+import PortalLayout from './components/portal/PortalLayout';
+import DistributorRedirect from './routes/DistributorRedirect';
+import PortalDashboard from './pages/portal/Dashboard';
+import PortalCatalog from './pages/portal/Catalog';
+import PortalOrders from './pages/portal/Orders';
+import PortalInvoices from './pages/portal/Invoices';
+import PortalRequests from './pages/portal/Requests';
+import PortalPaymentHistory from './pages/portal/PaymentHistory';
+import PortalAccountStatement from './pages/portal/AccountStatement';
+import PortalCompany from './pages/portal/Company';
+import PortalTeam from './pages/portal/Team';
+import DistributorRequests from './pages/admin/DistributorRequests';
 import Sales from './pages/admin/Sales';
 import Distributors from './pages/admin/Distributors';
 import Inventory from './pages/admin/Inventory';
 import Warehouse3D from './pages/admin/Warehouse3D';
 import Overview from './pages/admin/Overview';
 import { erpRoutes } from './pages/erp/ErpRoutes';
+import { portalRoutes } from './pages/portal/PortalRoutes';
 import MySpace from './pages/staff/MySpace';
 import CrudPage from './pages/admin/cms/CrudPage';
 import { RESOURCES } from './pages/admin/cms/resources';
@@ -63,11 +77,13 @@ export default function App() {
 
       <Route path="/login" element={<Login />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
-      <Route path="/app" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+      <Route path="/app" element={<ProtectedRoute><DistributorRedirect><AppLayout /></DistributorRedirect></ProtectedRoute>}>
         <Route index element={<StaffHome />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="distributor-requests" element={cms('requests:VIEW', <DistributorRequests />)} />
         <Route path="sales" element={cms('sales:VIEW', <Sales />)} />
         <Route path="inventory" element={cms('inventory:VIEW', <Inventory />)} />
         <Route path="warehouse-3d" element={cms('inventory:VIEW', <Warehouse3D />)} />
@@ -83,11 +99,23 @@ export default function App() {
           <Route key={key} path={`cms/${key}`} element={cms('cms:VIEW', <InboxPage key={key} config={config} />)} />
         ))}
         <Route path="my-space" element={cms('my_space:VIEW', <MySpace />)} />
+        {portalRoutes()}
         {erpRoutes()}
         <Route path="cms/site-settings" element={cms('cms:VIEW', <SiteSettings />)} />
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/app/portal" element={<ProtectedRoute><PortalLayout /></ProtectedRoute>}>
+        <Route index element={<PortalDashboard />} />
+        <Route path="catalog" element={<PortalCatalog />} />
+        <Route path="orders" element={<PortalOrders />} />
+        <Route path="invoices" element={<PortalInvoices />} />
+        <Route path="requests" element={<PortalRequests />} />
+        <Route path="payment-history" element={<PortalPaymentHistory />} />
+        <Route path="account-statement" element={<PortalAccountStatement />} />
+        <Route path="company" element={<PortalCompany />} />
+        <Route path="team" element={<PortalTeam />} />
+        <Route path="profile" element={<Profile />} />
+      </Route><Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

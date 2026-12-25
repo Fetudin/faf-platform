@@ -95,7 +95,7 @@ export default function FormModal({ title, fields, initial, submitText = 'Save',
                 {(f.options || opts[f.lookup] || []).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             ) : (
-              <input className="input" type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'} step="any" value={v[f.name]} onChange={(e) => setV({ ...v, [f.name]: e.target.value })} />
+              <input className="input" type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'password' ? 'password' : 'text'} step="any" value={v[f.name]} onChange={(e) => setV({ ...v, [f.name]: e.target.value })} />
             )}
           </div>
         ))}

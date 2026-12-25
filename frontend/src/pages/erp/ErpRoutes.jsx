@@ -3,8 +3,9 @@ import { RequirePerm } from '../../components/common/PermissionGate';
 import ErpList from './ErpList';
 import { ERP } from './configs';
 import { ERP2 } from './configs2';
+import { ERP3 } from './configs3';
 
-const ALL = { ...ERP, ...ERP2 };
+const ALL = { ...ERP, ...ERP2, ...ERP3 };
 
 // Called inside <Routes> as {erpRoutes()}
 export const erpRoutes = () =>

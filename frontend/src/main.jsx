@@ -7,6 +7,7 @@ import './styles/variables.css';
 import './styles/global.css';
 import './styles/admin-extra.css';
 import './styles/public.css';
+import './styles/brand.css';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './components/common/Toast';

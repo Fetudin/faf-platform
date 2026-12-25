@@ -58,7 +58,7 @@ export default function Home() {
       {user.type === 'DISTRIBUTOR' && (
         <div className="hub-note">
           <h2>Distributor Portal</h2>
-          <p>Your orders, invoices and requests will appear here when the distributor portal is released.</p>
+          <p>Use the Distributor Portal menu on the left: place orders, track deliveries, see invoices and send requests.</p>
         </div>
       )}
 
