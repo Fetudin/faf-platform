@@ -1,0 +1,5 @@
+postgresql://[^:]+:[^@]{6,}@
+CLOUDINARY_API_SECRET=.{8,}
+JWT_SECRET=.{20,}
+ENCRYPTION_KEY=[0-9a-f]{32,}
+SMTP_PASS=.{4,}
