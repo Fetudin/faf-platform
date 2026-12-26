@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
@@ -7,7 +7,8 @@ import { MUGO_MEDIA } from '../../config/media';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import ProductCard from '../../components/public/ProductCard';
-import HeroMedia from '../../components/public/HeroMedia';
+import ProductShow from '../../components/public/ProductShow';
+import '../../styles/showcase.css';
 import SoapShowcase from '../../components/public/SoapShowcase';
 import { Carousel, Reveal, SectionHead } from '../../components/public/motion';
 import { CategoryTiles } from './Products';
@@ -33,7 +34,7 @@ export default function Home() {
   return (
     <>
       <Seo title={t('nav.home')} description={t('home.heroSub')} jsonLd={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'FAF Sanitary Manufacturing PLC', url: window.location.origin }} />
-      <HeroMedia banners={(data && data.banners) || []} />
+      <ProductShow />
 
       <section className="lx-intro"><div className="pub-container">
         <Reveal><h2>{t('lux.introTitle')}</h2><p>{t('lux.introText')}</p></Reveal>
