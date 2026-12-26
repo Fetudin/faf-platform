@@ -4,20 +4,21 @@ import { tr } from '../../lib/tr';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import Paragraphs from '../../components/public/Paragraphs';
+import { PageHero, Reveal } from '../../components/public/motion';
 
 export default function ContentPage({ slug }) {
   const { i18n } = useTranslation();
   const lang = i18n.language;
   const { data, loading, error, reload } = useApi(`/public/pages/${slug}`);
   return (
-    <div className="pub-container pub-page">
-      <Async loading={loading} error={error} reload={reload}>
-        {data && (<>
-          <Seo title={tr(data.title, lang)} description={tr(data.content, lang).slice(0, 160)} />
-          <h1>{tr(data.title, lang)}</h1>
-          <Paragraphs text={tr(data.content, lang)} />
-        </>)}
-      </Async>
-    </div>
+    <>
+      {data && <Seo title={tr(data.title, lang)} description={tr(data.content, lang).slice(0, 160)} />}
+      <PageHero eyebrow="FAF Sanitary Manufacturing PLC" title={data ? tr(data.title, lang) : '\u00a0'} />
+      <div className="pub-container lx-body narrow">
+        <Async loading={loading} error={error} reload={reload}>
+          {data && <Reveal><Paragraphs text={tr(data.content, lang)} /></Reveal>}
+        </Async>
+      </div>
+    </>
   );
 }

@@ -4,15 +4,17 @@ import { useApi } from '../../services/useApi';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import LocationMap from '../../components/public/LocationMap';
+import { PageHero } from '../../components/public/motion';
 
 export default function Distributors() {
   const { t } = useTranslation();
   const { data, loading, error, reload } = useApi('/public/distributors/locations');
   const points = (data || []).map((d) => ({ lat: d.latitude, lng: d.longitude, title: d.name, text: [d.city, d.address].filter(Boolean).join(', ') }));
   return (
-    <div className="pub-container pub-page">
+    <>
       <Seo title={t('distributors.title')} description={t('distributors.sub')} />
-      <h1>{t('distributors.title')}</h1><p className="muted">{t('distributors.sub')}</p>
+      <PageHero eyebrow={t('lux.heroEyebrow')} title={t('distributors.title')} text={t('distributors.sub')} />
+      <div className="pub-container lx-body">
       <Async loading={loading} error={error} reload={reload}>
         {data && data.length === 0 ? <p>{t('distributors.none')}</p> : (<>
           <LocationMap points={points} />
@@ -21,7 +23,8 @@ export default function Distributors() {
           ))}</div>
         </>)}
       </Async>
-      <p style={{ marginTop: 24 }}><Link className="btn btn-primary" to="/become-a-distributor">{t('nav.become')}</Link></p>
-    </div>
+      <p style={{ marginTop: 24 }}><Link className="lx-btn gold" to="/become-a-distributor">{t('nav.become')}</Link></p>
+      </div>
+    </>
   );
 }

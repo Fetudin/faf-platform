@@ -6,6 +6,7 @@ import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import Paragraphs from '../../components/public/Paragraphs';
 import PublicForm from '../../components/public/PublicForm';
+import { PageHero } from '../../components/public/motion';
 
 export default function JobDetail() {
   const { slug } = useParams();
@@ -20,18 +21,20 @@ export default function JobDetail() {
     { name: 'coverLetter', label: t('form.cover'), type: 'textarea' },
   ];
   return (
-    <div className="pub-container pub-page" style={{ maxWidth: 820 }}>
-      <Link to="/careers" className="muted">&larr; {t('careers.title')}</Link>
+    <>
+      <PageHero eyebrow={t('careers.title')} title={job ? tr(job.title, lang) : '\u00a0'} />
+      <div className="pub-container lx-body narrow">
+      <Link to="/careers" className="lx-back">&larr; {t('careers.title')}</Link>
       <Async loading={loading} error={error} reload={reload}>
         {job && (<>
           <Seo title={tr(job.title, lang)} description={tr(job.description, lang).slice(0, 160)} />
-          <h1 style={{ marginTop: 12 }}>{tr(job.title, lang)}</h1>
           <p className="muted">{[job.department, job.location, t(`careers.types.${job.employmentType}`), job.deadline && `${t('careers.deadline')}: ${fmtDate(job.deadline, lang)}`].filter(Boolean).join(' · ')}</p>
           <Paragraphs text={tr(job.description, lang)} />
           <div className="card" style={{ marginTop: 24 }}><h2>{t('careers.apply')}</h2>
             <PublicForm fields={fields} endpoint="/public/job-applications" extra={{ jobId: job.id }} submitLabel={t('careers.apply')} /></div>
         </>)}
       </Async>
-    </div>
+      </div>
+    </>
   );
 }

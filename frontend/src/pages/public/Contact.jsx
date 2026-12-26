@@ -4,6 +4,7 @@ import { useSite } from '../../context/SiteContext';
 import Seo from '../../components/public/Seo';
 import PublicForm from '../../components/public/PublicForm';
 import LocationMap from '../../components/public/LocationMap';
+import { PageHero } from '../../components/public/motion';
 
 export default function Contact() {
   const { t, i18n } = useTranslation();
@@ -21,9 +22,10 @@ export default function Contact() {
     { name: 'message', label: t('form.message'), type: 'textarea', required: true },
   ];
   return (
-    <div className="pub-container pub-page">
+    <>
       <Seo title={t('contact.title')} />
-      <h1>{t('contact.title')}</h1>
+      <PageHero eyebrow="FAF Sanitary Manufacturing PLC" title={t('contact.title')} />
+      <div className="pub-container lx-body">
       <div className="pub-split">
         <div className="card">
           <h2>{t('contact.write')}</h2>
@@ -39,6 +41,7 @@ export default function Contact() {
           <LocationMap points={[{ lat, lng, title: site['company.name'] || 'FAF', text: site['company.address'] || '' }]} zoom={15} height={300} />
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

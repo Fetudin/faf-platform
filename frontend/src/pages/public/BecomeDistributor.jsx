@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import Seo from '../../components/public/Seo';
 import PublicForm from '../../components/public/PublicForm';
+import { PageHero } from '../../components/public/motion';
 
 export default function BecomeDistributor() {
   const { t } = useTranslation();
@@ -13,10 +14,12 @@ export default function BecomeDistributor() {
     { name: 'message', label: t('form.about'), type: 'textarea' },
   ];
   return (
-    <div className="pub-container pub-page" style={{ maxWidth: 820 }}>
+    <>
       <Seo title={t('become.title')} description={t('become.sub')} />
-      <h1>{t('become.title')}</h1><p className="muted">{t('become.sub')}</p>
+      <PageHero eyebrow={t('lux.heroEyebrow')} title={t('become.title')} text={t('become.sub')} />
+      <div className="pub-container lx-body narrow">
       <div className="card"><PublicForm fields={fields} endpoint="/public/distributor-applications" /></div>
-    </div>
+      </div>
+    </>
   );
 }

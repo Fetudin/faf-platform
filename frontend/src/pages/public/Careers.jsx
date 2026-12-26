@@ -4,15 +4,17 @@ import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
+import { PageHero } from '../../components/public/motion';
 
 export default function Careers() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { data, loading, error, reload } = useApi('/public/jobs');
   return (
-    <div className="pub-container pub-page">
+    <>
       <Seo title={t('careers.title')} description={t('careers.sub')} />
-      <h1>{t('careers.title')}</h1><p className="muted">{t('careers.sub')}</p>
+      <PageHero eyebrow={t('lux.heroEyebrow')} title={t('careers.title')} text={t('careers.sub')} />
+      <div className="pub-container lx-body narrow">
       <Async loading={loading} error={error} reload={reload}>
         {data && data.length === 0 ? <p>{t('careers.none')}</p> : (data || []).map((j) => (
           <Link key={j.id} to={`/careers/${j.slug}`} className="pub-row">
@@ -21,6 +23,7 @@ export default function Careers() {
           </Link>
         ))}
       </Async>
-    </div>
+      </div>
+    </>
   );
 }

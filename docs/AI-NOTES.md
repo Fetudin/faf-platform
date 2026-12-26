@@ -21,3 +21,12 @@
 When two routes match a URL equally well, the one declared FIRST wins. Keep the /app/portal block above the /app route in App.jsx.
 
 ### Roles (13): Super Admin, General Manager, Finance/HR/Logistics/Maintenance/Procurement/Production/Quality Control/Sales/Stock Manager, Staff, Distributor. Distributor = portal:CREATE,EDIT,VIEW only.
+
+
+## Public website redesign (Claude, frontend only)
+- Shared design system: frontend/src/styles/brand.css (scoped to .pub, classes lx-*). Reuse it; do not add a second public theme.
+- Shared components: components/public/{motion,HeroMedia,ProductCard,ProductGallery,SoapShowcase,SoapScene}.jsx
+- Catalogue divisions and brand rules (FAF sanitary, MUGO soap): frontend/src/config/catalog.js. MUGO bar never carries the FAF logo.
+- Video/photo slots: frontend/src/config/media.js (files go in frontend/public/media/).
+- New translation keys are under "lux" in en.json and am.json.
+- Portal, staff, auth and backend were not touched.

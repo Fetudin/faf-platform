@@ -1,86 +1,111 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
+import { DIVISIONS, divisionOf, isMugoCategory } from '../../config/catalog';
+import { MUGO_MEDIA } from '../../config/media';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
-import SmartLink from '../../components/public/SmartLink';
 import ProductCard from '../../components/public/ProductCard';
+import HeroMedia from '../../components/public/HeroMedia';
+import SoapShowcase from '../../components/public/SoapShowcase';
+import { Carousel, Reveal, SectionHead } from '../../components/public/motion';
+import { CategoryTiles } from './Products';
+import CountUp from '../../components/fx/AnimatedNumber';
 
 export default function Home() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { data, loading, error, reload } = useApi('/public/home');
-  const [slide, setSlide] = useState(0);
-  const banners = (data && data.banners) || [];
+  const all = useApi('/public/products', { page: 1, limit: 1 });
+  const places = useApi('/public/distributors/locations');
+  const categories = (data && data.categories) || [];
+  const mugoCat = categories.find(isMugoCategory);
+  const mugo = useApi(mugoCat ? '/public/products' : null, mugoCat ? { category: mugoCat.slug, page: 1, limit: 8 } : undefined);
 
-  useEffect(() => {
-    if (banners.length < 2) return undefined;
-    const id = setInterval(() => setSlide((s) => (s + 1) % banners.length), 6000);
-    return () => clearInterval(id);
-  }, [banners.length]);
-
-  const b = banners.length ? banners[slide % banners.length] : null;
-  const bg = b ? { backgroundImage: `linear-gradient(rgba(11,94,215,.72), rgba(0,166,200,.45)), url("${b.imageUrl}")` } : undefined;
+  // Only real figures from the API. Zero or missing values are hidden.
+  const stats = [
+    ['statProducts', all.meta && all.meta.total],
+    ['statCategories', categories.length],
+    ['statDistributors', places.data && places.data.length],
+  ].filter((s) => s[1] > 0);
 
   return (
     <>
       <Seo title={t('nav.home')} description={t('home.heroSub')} jsonLd={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'FAF Sanitary Manufacturing PLC', url: window.location.origin }} />
-      <section className="pub-hero" style={bg}>
-        <div className="pub-container">
-          <h1>{b ? tr(b.title, lang) : t('home.heroTitle')}</h1>
-          <p>{b ? tr(b.subtitle, lang) || t('home.heroSub') : t('home.heroSub')}</p>
-          <SmartLink to={(b && b.linkUrl) || '/products'} className="btn btn-primary">{t('home.browse')}</SmartLink>
-        </div>
-      </section>
+      <HeroMedia banners={(data && data.banners) || []} />
+
+      <section className="lx-intro"><div className="pub-container">
+        <Reveal><h2>{t('lux.introTitle')}</h2><p>{t('lux.introText')}</p></Reveal>
+        {stats.length > 0 && (
+          <div className="lx-stats">
+            {stats.map(([key, value]) => <div key={key}><strong><CountUp value={value} /></strong><span>{t(`lux.${key}`)}</span></div>)}
+          </div>
+        )}
+      </div></section>
 
       <Async loading={loading} error={error} reload={reload}>
         {data && (
           <>
-            {data.categories.length > 0 && (
-              <section className="pub-section"><div className="pub-container">
-                <h2 className="title">{t('home.categories')}</h2>
-                <div className="pub-grid">
-                  {data.categories.map((c) => (
-                    <Link key={c.id} to={`/products?category=${c.slug}`} className="pub-card">
-                      {c.imageUrl ? <img src={c.imageUrl} alt="" loading="lazy" /> : <div className="pub-ph" aria-hidden="true">FAF</div>}
-                      <div className="pub-card-body"><strong>{tr(c.name, lang)}</strong></div>
-                    </Link>
-                  ))}
-                </div></div></section>
-            )}
+            {DIVISIONS.map((d) => (
+              <section key={d.key} className={`lx-section ${d.tone === 'mugo' ? 'mugo' : ''}`}><div className="pub-container">
+                <SectionHead eyebrow={t(`lux.div.${d.key}.eyebrow`)} title={t(`lux.div.${d.key}.title`)} text={t(`lux.div.${d.key}.text`)} />
+                <CategoryTiles division={d} categories={categories.filter((c) => divisionOf(c).key === d.key)} />
+              </div></section>
+            ))}
+
+            <section className="lx-mugo"><div className="pub-container lx-split">
+              <Reveal>
+                <span className="lx-eyebrow">{t('lux.mugoEyebrow')}</span>
+                <h2 className="lx-wordmark">MUGO</h2>
+                <p>{t('lux.mugoText')}</p>
+                <Link className="lx-btn gold" to={mugoCat ? `/products?category=${mugoCat.slug}` : '/contact?product=MUGO%20Soap'}>{mugoCat ? t('lux.mugoCta') : t('products.inquire')}</Link>
+              </Reveal>
+              <Reveal delay={0.15}>
+                {MUGO_MEDIA.video ? <video className="lx-media" src={MUGO_MEDIA.video} poster={MUGO_MEDIA.poster || undefined} controls playsInline preload="none" /> : <SoapShowcase />}
+              </Reveal>
+            </div>
+            {(mugo.data && mugo.data.length > 0) && <div className="pub-container"><Carousel>{mugo.data.map((p) => <ProductCard key={p.id} p={p} />)}</Carousel></div>}
+            {MUGO_MEDIA.packaging.length > 0 && <div className="pub-container lx-packs">{MUGO_MEDIA.packaging.map((u) => <img key={u} src={u} alt="MUGO" loading="lazy" />)}</div>}
+            </section>
+
             {data.featured.length > 0 && (
-              <section className="pub-section alt"><div className="pub-container">
-                <h2 className="title">{t('home.featured')}</h2>
-                <div className="pub-grid">{data.featured.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+              <section className="lx-section alt"><div className="pub-container">
+                <SectionHead title={t('home.featured')} />
+                <Carousel>{data.featured.map((p) => <ProductCard key={p.id} p={p} />)}</Carousel>
               </div></section>
             )}
-            <section className="pub-section"><div className="pub-container">
-              <h2 className="title">{t('home.why')}</h2>
-              <div className="pub-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
-                {['f1', 'f2', 'f3'].map((k) => (<div key={k} className="pub-feature"><h3>{t(`home.${k}t`)}</h3><p>{t(`home.${k}d`)}</p></div>))}
-              </div></div></section>
+
+            <section className="lx-section"><div className="pub-container">
+              <SectionHead title={t('home.why')} />
+              <div className="lx-values">
+                {['f1', 'f2', 'f3'].map((k, i) => <Reveal key={k} delay={i * 0.1}><span>0{i + 1}</span><h3>{t(`home.${k}t`)}</h3><p>{t(`home.${k}d`)}</p></Reveal>)}
+              </div>
+            </div></section>
+
             {data.news.length > 0 && (
-              <section className="pub-section alt"><div className="pub-container">
-                <h2 className="title">{t('home.latestNews')}</h2>
-                <div className="pub-grid">
-                  {data.news.map((n) => (
-                    <Link key={n.id} to={`/news/${n.slug}`} className="pub-card">
-                      {n.coverUrl ? <img src={n.coverUrl} alt="" loading="lazy" /> : <div className="pub-ph" aria-hidden="true">FAF</div>}
-                      <div className="pub-card-body"><span className="muted" style={{ fontSize: 12 }}>{fmtDate(n.publishedAt, lang)}</span><strong>{tr(n.title, lang)}</strong></div>
-                    </Link>
+              <section className="lx-section alt"><div className="pub-container">
+                <SectionHead title={t('home.latestNews')} />
+                <div className="lx-grid">
+                  {data.news.map((n, i) => (
+                    <Reveal key={n.id} delay={i * 0.08}>
+                      <Link to={`/news/${n.slug}`} className="lx-card">
+                        <div className="lx-card-media">{n.coverUrl ? <img src={n.coverUrl} alt="" loading="lazy" /> : <div className="lx-ph" aria-hidden="true">FAF</div>}</div>
+                        <div className="lx-card-body"><span>{fmtDate(n.publishedAt, lang)}</span><strong>{tr(n.title, lang)}</strong></div>
+                      </Link>
+                    </Reveal>
                   ))}
-                </div></div></section>
+                </div>
+              </div></section>
             )}
           </>
         )}
       </Async>
 
-      <section className="pub-cta-band"><div className="pub-container">
+      <section className="lx-cta"><Reveal className="pub-container">
         <h2>{t('home.ctaTitle')}</h2><p>{t('home.ctaText')}</p>
-        <Link to="/become-a-distributor" className="btn">{t('nav.become')}</Link>
-      </div></section>
+        <Link to="/become-a-distributor" className="lx-btn gold">{t('nav.become')}</Link>
+      </Reveal></section>
     </>
   );
 }

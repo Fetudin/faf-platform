@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
 import { SiteProvider, useSite } from '../../context/SiteContext';
@@ -14,6 +15,15 @@ function Shell() {
   const site = useSite();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const still = useReducedMotion();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const [theme, setTheme] = useState(localStorage.getItem('faf_theme') || 'light');
   const [cookie, setCookie] = useState(!!localStorage.getItem('faf_cookie'));
 
@@ -27,7 +37,7 @@ function Shell() {
 
   return (
     <div className="pub">
-      <header className="pub-header">
+      <header className={`pub-header ${loc.pathname === '/' && !scrolled && !open ? 'over' : ''}`}>
         <div className="pub-container">
           <Link to="/" className="pub-logo">FAF <span>Sanitary</span></Link>
           <nav className={`pub-nav ${open ? 'open' : ''}`} aria-label="Main">
@@ -43,7 +53,11 @@ function Shell() {
         </div>
       </header>
 
-      <main style={{ flex: 1 }}><Outlet /></main>
+      <main style={{ flex: 1 }}>
+        <motion.div key={loc.pathname} initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
+          <Outlet />
+        </motion.div>
+      </main>
 
       <footer className="pub-footer">
         <div className="pub-container pub-footer-grid">

@@ -1,13 +1,38 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../../services/useApi';
 import { useSite } from '../../context/SiteContext';
 import { tr, safeUrl } from '../../lib/tr';
+import { DIVISIONS, divisionOf, isMugoCategory } from '../../config/catalog';
+import { DIVISION_BANNERS } from '../../config/media';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import ProductCard from '../../components/public/ProductCard';
+import SoapShowcase from '../../components/public/SoapShowcase';
 import Pagination from '../../components/common/Pagination';
+import { PageHero, Reveal, SectionHead } from '../../components/public/motion';
+
+export function CategoryTiles({ division, categories }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const planned = division.planned.filter(([, re]) => !categories.some((c) => re.test(c.slug)));
+  return (
+    <div className="lx-tiles">
+      {categories.map((c, i) => (
+        <Reveal key={c.id} delay={(i % 3) * 0.08}>
+          <Link to={`/products?category=${c.slug}`} className="lx-tile">
+            {c.imageUrl && <img src={c.imageUrl} alt="" loading="lazy" />}
+            <strong>{tr(c.name, lang)}</strong>
+          </Link>
+        </Reveal>
+      ))}
+      {planned.map(([key]) => (
+        <div key={key} className="lx-tile soon"><strong>{t(`lux.planned.${key}`)}</strong><small>{t('lux.soon')}</small></div>
+      ))}
+    </div>
+  );
+}
 
 export default function Products() {
   const { t, i18n } = useTranslation();
@@ -18,9 +43,14 @@ export default function Products() {
   const category = sp.get('category') || '';
   const page = Number(sp.get('page') || 1);
   const [text, setText] = useState(q);
+  useEffect(() => { setText(q); }, [q]);
   const cats = useApi('/public/categories');
   const { data, meta, loading, error, reload } = useApi('/public/products', { search: q || undefined, category: category || undefined, page, limit: 12 });
   const catalog = safeUrl(site['site.catalog_url']);
+  const list = cats.data || [];
+  const current = list.find((c) => c.slug === category);
+  const division = current && divisionOf(current);
+  const mugo = isMugoCategory(current);
 
   const upd = (patch) => {
     const n = new URLSearchParams(sp);
@@ -30,22 +60,45 @@ export default function Products() {
   };
 
   return (
-    <div className="pub-container pub-page">
-      <Seo title={t('products.title')} description={t('home.heroSub')} />
-      <div className="pub-head"><h1>{t('products.title')}</h1>
-        {catalog && <a className="btn btn-primary" href={catalog} target="_blank" rel="noreferrer">{t('products.catalog')}</a>}</div>
-      <form className="toolbar" onSubmit={(e) => { e.preventDefault(); upd({ q: text.trim() }); }}>
-        <input className="input" style={{ maxWidth: 320 }} placeholder={t('products.placeholder')} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('common.search')} />
-        <button className="btn">{t('common.search')}</button>
-      </form>
-      <div className="pub-chips">
-        <button className={`pub-chip ${!category ? 'on' : ''}`} onClick={() => upd({ category: '' })}>{t('common.all')}</button>
-        {(cats.data || []).map((c) => <button key={c.id} className={`pub-chip ${category === c.slug ? 'on' : ''}`} onClick={() => upd({ category: c.slug })}>{tr(c.name, lang)}</button>)}
-      </div>
-      <Async loading={loading} error={error} reload={reload}>
-        {data && data.length === 0 ? <p className="muted">{t('common.none')}</p> : <div className="pub-grid">{(data || []).map((p) => <ProductCard key={p.id} p={p} />)}</div>}
-        <Pagination meta={meta} onPage={(n) => upd({ page: String(n) })} />
-      </Async>
-    </div>
+    <>
+      <Seo title={current ? tr(current.name, lang) : t('products.title')} description={t('home.heroSub')} />
+      <PageHero
+        tone={mugo ? 'mugo' : undefined}
+        eyebrow={mugo ? 'MUGO' : division ? t(`lux.div.${division.key}.eyebrow`) : t('lux.heroEyebrow')}
+        title={current ? tr(current.name, lang) : t('products.title')}
+        text={current ? tr(current.description, lang) : t('home.heroSub')}
+        image={current ? current.imageUrl || DIVISION_BANNERS[division.key] : undefined}
+      >
+        {catalog && <a className="lx-btn gold" href={catalog} target="_blank" rel="noreferrer">{t('products.catalog')}</a>}
+      </PageHero>
+
+      <div className="lx-filter"><div className="pub-container">
+        <div className="lx-chips">
+          <button type="button" className={!category ? 'on' : ''} onClick={() => upd({ category: '' })}>{t('common.all')}</button>
+          {list.map((c) => <button type="button" key={c.id} className={category === c.slug ? 'on' : ''} onClick={() => upd({ category: c.slug })}>{tr(c.name, lang)}</button>)}
+        </div>
+        <form onSubmit={(e) => { e.preventDefault(); upd({ q: text.trim() }); }}>
+          <input className="input" placeholder={t('products.placeholder')} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('common.search')} />
+          <button className="lx-btn dark">{t('common.search')}</button>
+        </form>
+      </div></div>
+
+      {mugo && <section className="lx-mugo"><div className="pub-container"><SoapShowcase /></div></section>}
+
+      {!category && !q && page === 1 && DIVISIONS.map((d) => (
+        <section key={d.key} className={`lx-section ${d.tone === 'mugo' ? 'mugo' : ''}`}><div className="pub-container">
+          <SectionHead eyebrow={t(`lux.div.${d.key}.eyebrow`)} title={t(`lux.div.${d.key}.title`)} />
+          <CategoryTiles division={d} categories={list.filter((c) => divisionOf(c).key === d.key)} />
+        </div></section>
+      ))}
+
+      <section className="lx-section alt"><div className="pub-container">
+        {!category && !q && <SectionHead title={t('lux.allProducts')} />}
+        <Async loading={loading} error={error} reload={reload}>
+          {data && data.length === 0 ? <p className="lx-empty">{t('common.none')}</p> : <div className="lx-grid">{(data || []).map((p, i) => <Reveal key={p.id} delay={(i % 4) * 0.06}><ProductCard p={p} /></Reveal>)}</div>}
+          <Pagination meta={meta} onPage={(n) => upd({ page: String(n) })} />
+        </Async>
+      </div></section>
+    </>
   );
 }
