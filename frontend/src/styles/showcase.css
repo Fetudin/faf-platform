@@ -1,25 +1,12 @@
-.ps { position: relative; overflow: hidden; margin-top: -73px; min-height: 620px; height: 92vh; display: flex; align-items: center; background: #0b0604; color: #F6EBD6; }
-.ps-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; touch-action: pan-y; }
-.ps-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,4,3,.75), rgba(7,4,3,.25) 45%, transparent 60%); }
-.ps-copy { position: relative; pointer-events: none; }
-.ps-copy > * { max-width: 520px; }
-.ps-copy a { pointer-events: auto; }
-.pub .ps h1 { font-size: clamp(44px, 6.5vw, 88px); margin: 0 0 14px; color: #fff; }
-.ps p { margin: 0 0 28px; font-size: 18px; }
-.ps-dots { position: absolute; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
-.ps-dots button { width: 40px; height: 4px; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; }
-.ps-dots button.on { background: #C9A34A; }
+.vh { position: relative; overflow: hidden; margin-top: -73px; height: 100vh; min-height: 560px; background: #04121a; color: #fff; }
+.vh-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vh-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(3,14,22,.65), transparent 22%, transparent 70%, rgba(3,14,22,.75)); }
+.vh-copy { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-right: 72px; }
+.vh-copy h1 { margin: 0; font-size: clamp(18px, 2vw, 28px); color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.vh-pause { position: absolute; right: 20px; bottom: 30px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.35); color: #fff; cursor: pointer; font-size: 11px; }
+/* phones: show the whole wide video instead of cutting off its sides */
 @media (max-width: 800px) {
-  .ps { height: 88vh; align-items: flex-start; padding-top: 110px; }
-  .ps-photo { object-position: 68% bottom; }
-  .ps-shade { background: linear-gradient(180deg, rgba(7,4,3,.7), transparent 55%); }
+  .vh { height: 82vh; min-height: 480px; }
+  .vh-media { object-fit: contain; }
+  .vh-copy { justify-content: flex-start; }
 }
-.ps-media { position: absolute; inset: 0; display: block; touch-action: pan-y; }
-.ps-media.own .ps-photo { object-position: 100% 50%; }
-@media (max-width: 800px) {
-  .ps-media.own { background: #8a4a12; }
-  .ps-media.own .ps-photo { object-fit: contain; object-position: center bottom; padding-bottom: 70px; }
-}
-.ps-blur { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(30px) brightness(.35) saturate(1.2); }
-.ps-media.card .ps-photo { inset: auto; top: 14%; right: 4%; width: 52%; height: 74%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
-@media (max-width: 800px) { .ps-media.card .ps-photo { top: auto; bottom: 70px; right: 5%; width: 90%; height: 42%; } }

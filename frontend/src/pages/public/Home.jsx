@@ -9,7 +9,7 @@ import ImageReveal from '../../components/public/ImageReveal';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import ProductCard from '../../components/public/ProductCard';
-import ProductShow from '../../components/public/ProductShow';
+import VideoHero from '../../components/public/VideoHero';
 import '../../styles/showcase.css';
 import SoapShowcase from '../../components/public/SoapShowcase';
 import { Carousel, Reveal, SectionHead } from '../../components/public/motion';
@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <>
       <Seo title={t('nav.home')} description={t('home.heroSub')} jsonLd={{ '@context': 'https://schema.org', '@type': 'Organization', name: 'FAF Sanitary Manufacturing PLC', url: window.location.origin }} />
-      <ProductShow />
+      <VideoHero />
 
       <section className="lx-intro"><div className="pub-container">
         <Reveal><h2>{t('lux.introTitle')}</h2><p>{t('lux.introText')}</p></Reveal>
