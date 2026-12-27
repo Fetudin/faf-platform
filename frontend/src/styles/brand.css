@@ -211,3 +211,6 @@ html[data-theme="dark"] .pub { --cream: #111A16; --mugo-bg: #221B12; --mugo-ink:
 .pub .lx-soapflat { animation: lxFloat 6s ease-in-out infinite; }
 @keyframes lxFloat { 50% { transform: translateY(-14px) rotate(-2deg); } }
 @media (prefers-reduced-motion: reduce) { .pub .lx-soapflat { animation: none; } }
+.pub .lx-hero video { object-position: center 60%; }
+.pub .lx-btn.gold { background: linear-gradient(135deg, #E6C77A, #B98B35); box-shadow: 0 10px 26px rgba(185,139,53,.35); }
+.pub .lx-btn.ghost { background: rgba(255,255,255,.1); backdrop-filter: blur(10px); }
