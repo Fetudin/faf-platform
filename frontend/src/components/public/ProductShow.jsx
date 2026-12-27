@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 // SAMPLE DATA for the home showcase only. Replace with real products when ready.
 const ITEMS = [
@@ -24,21 +24,25 @@ export default function ProductShow() {
   const still = useReducedMotion();
   const [n, setN] = useState(0);
   const item = ITEMS[n];
+  const [hold, setHold] = useState(false);
+  const go = (step) => setN((n + step + ITEMS.length) % ITEMS.length);
   useEffect(() => {
-    if (still) return undefined;
+    if (still || hold) return undefined;
     const id = setTimeout(() => setN((n + 1) % ITEMS.length), 5500);
     return () => clearTimeout(id);
-  }, [n, still]);
+  }, [n, still, hold]);
 
   return (
-    <section className="ps" style={{ '--tone': item.tone }}>
+    <section className="ps" style={{ '--tone': item.tone }} onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)} onPointerLeave={() => setHold(false)}>
       {Array.from({ length: 12 }, (_, i) => <span key={i} className="ps-bubble" style={{ left: `${(i * 37) % 100}%`, width: 10 + (i % 4) * 12, height: 10 + (i % 4) * 12, animationDelay: `${i * -1.3}s` }} />)}
       <AnimatePresence mode="wait">
         <motion.div key={n} className="pub-container ps-slide"
+          drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.2}
+          onDragEnd={(e, info) => Math.abs(info.offset.x) > 70 && go(info.offset.x < 0 ? 1 : -1)}
           initial={still ? false : { opacity: 0, x: 120, scale: 0.92, filter: 'blur(14px)' }}
           animate={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
           exit={{ opacity: 0, x: -120, scale: 1.08, filter: 'blur(14px)' }}
-          transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}>
+          transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}>
           <div>
             <span className="lx-eyebrow">Sample showcase</span>
             <h1>{item.title}</h1>

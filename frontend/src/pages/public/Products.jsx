@@ -95,7 +95,7 @@ export default function Products() {
       <section className="lx-section alt"><div className="pub-container">
         {!category && !q && <SectionHead title={t('lux.allProducts')} />}
         <Async loading={loading} error={error} reload={reload}>
-          {data && data.length === 0 ? <p className="lx-empty">{t('common.none')}</p> : <div className="lx-grid">{(data || []).map((p, i) => <Reveal key={p.id} delay={(i % 4) * 0.06}><ProductCard p={p} /></Reveal>)}</div>}
+          {data && data.length === 0 ? <p className="lx-empty">{t('common.none')}</p> : <div className="lx-grid">{(data || []).map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</div>}
           <Pagination meta={meta} onPage={(n) => upd({ page: String(n) })} />
         </Async>
       </div></section>

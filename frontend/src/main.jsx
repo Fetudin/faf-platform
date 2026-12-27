@@ -15,7 +15,7 @@ import { ToastProvider } from './components/common/Toast';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HelmetProvider>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true }}>
         <ToastProvider>
           <AuthProvider>
             <App />

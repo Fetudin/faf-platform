@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { Skeleton } from '../public/Async';
+import { motion, MotionConfig, useReducedMotion } from 'motion/react';
+import { prefetch } from '../../routes/publicPages';
 import { FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
 import { SiteProvider, useSite } from '../../context/SiteContext';
@@ -17,6 +19,15 @@ function Shell() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const still = useReducedMotion();
+  const shared = !!(loc.state && loc.state.card); // the product image animates by itself
+
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => {
+    const warm = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (a) prefetch(a.href); };
+    const events = ['pointerover', 'focusin', 'touchstart'];
+    events.forEach((n) => document.addEventListener(n, warm, { passive: true }));
+    return () => events.forEach((n) => document.removeEventListener(n, warm));
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -27,7 +38,7 @@ function Shell() {
   const [theme, setTheme] = useState(localStorage.getItem('faf_theme') || 'light');
   const [cookie, setCookie] = useState(!!localStorage.getItem('faf_cookie'));
 
-  useEffect(() => { window.scrollTo(0, 0); setOpen(false); }, [loc.pathname]);
+  useEffect(() => { setOpen(false); }, [loc.pathname]);
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('faf_theme', theme); }, [theme]);
 
   const wa = (site['site.whatsapp'] || '').replace(/\D/g, '');
@@ -54,8 +65,8 @@ function Shell() {
       </header>
 
       <main style={{ flex: 1 }}>
-        <motion.div key={loc.pathname} initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
-          <Outlet />
+        <motion.div key={loc.pathname} initial={still || shared ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: 'easeOut' }}>
+          <Suspense fallback={<div className="pub-container lx-body"><Skeleton /></div>}><Outlet /></Suspense>
         </motion.div>
       </main>
 
@@ -92,5 +103,5 @@ function Shell() {
 }
 
 export default function PublicLayout() {
-  return <SiteProvider><Shell /></SiteProvider>;
+  return <MotionConfig reducedMotion="user"><SiteProvider><Shell /></SiteProvider></MotionConfig>;
 }

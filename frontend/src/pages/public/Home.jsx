@@ -4,6 +4,7 @@ import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
 import { DIVISIONS, divisionOf, isMugoCategory } from '../../config/catalog';
 import { MUGO_MEDIA } from '../../config/media';
+import ImageReveal from '../../components/public/ImageReveal';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import ProductCard from '../../components/public/ProductCard';
@@ -73,7 +74,7 @@ export default function Home() {
             {data.featured.length > 0 && (
               <section className="lx-section alt"><div className="pub-container">
                 <SectionHead title={t('home.featured')} />
-                <Carousel>{data.featured.map((p) => <ProductCard key={p.id} p={p} />)}</Carousel>
+                <Carousel>{data.featured.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</Carousel>
               </div></section>
             )}
 
@@ -91,7 +92,7 @@ export default function Home() {
                   {data.news.map((n, i) => (
                     <Reveal key={n.id} delay={i * 0.08}>
                       <Link to={`/news/${n.slug}`} className="lx-card">
-                        <div className="lx-card-media">{n.coverUrl ? <img src={n.coverUrl} alt="" loading="lazy" /> : <div className="lx-ph" aria-hidden="true">FAF</div>}</div>
+                        <div className="lx-card-media">{n.coverUrl ? <ImageReveal src={n.coverUrl} /> : <div className="lx-ph" aria-hidden="true">FAF</div>}</div>
                         <div className="lx-card-body"><span>{fmtDate(n.publishedAt, lang)}</span><strong>{tr(n.title, lang)}</strong></div>
                       </Link>
                     </Reveal>

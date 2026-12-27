@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useInView, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
 const SoapScene = lazy(() => import('./SoapScene'));

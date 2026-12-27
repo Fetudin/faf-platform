@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
+import ImageReveal from '../../components/public/ImageReveal';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
 import Pagination from '../../components/common/Pagination';
@@ -22,7 +23,7 @@ export default function News() {
         {data && data.length === 0 ? <p className="muted">{t('common.none')}</p> : (
           <div className="lx-grid wide">{(data || []).map((n) => (
             <Link key={n.id} to={`/news/${n.slug}`} className="lx-card">
-              <div className="lx-card-media">{n.coverUrl ? <img src={n.coverUrl} alt="" loading="lazy" /> : <div className="lx-ph" aria-hidden="true">FAF</div>}</div>
+              <div className="lx-card-media">{n.coverUrl ? <ImageReveal src={n.coverUrl} /> : <div className="lx-ph" aria-hidden="true">FAF</div>}</div>
               <div className="lx-card-body"><span>{fmtDate(n.publishedAt, lang)}</span><strong>{tr(n.title, lang)}</strong><small>{tr(n.excerpt, lang)}</small></div>
             </Link>))}</div>
         )}

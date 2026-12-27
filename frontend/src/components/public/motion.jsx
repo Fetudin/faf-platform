@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 
@@ -48,10 +48,12 @@ export function Carousel({ children }) {
   const el = useRef(null);
   const still = useReducedMotion();
   const { t } = useTranslation();
+  const { scrollXProgress } = useScroll({ container: el });
   const move = (dir) => el.current.scrollBy({ left: dir * el.current.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
   return (
     <div className="lx-carousel">
       <div className="lx-track" ref={el}>{children}</div>
+      <div className="lx-progress"><motion.i style={{ scaleX: scrollXProgress }} /></div>
       <div className="lx-arrows">
         <button type="button" onClick={() => move(-1)} aria-label={t('lux.prev')}><FiArrowLeft /></button>
         <button type="button" onClick={() => move(1)} aria-label={t('lux.next')}><FiArrowRight /></button>

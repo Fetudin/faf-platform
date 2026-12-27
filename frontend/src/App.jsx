@@ -1,4 +1,6 @@
+import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { pages } from './routes/publicPages';
 import ProtectedRoute from './routes/ProtectedRoute';
 import AppLayout from './components/layout/AppLayout';
 import PublicLayout from './components/layout/PublicLayout';
@@ -39,18 +41,19 @@ import InboxPage from './pages/admin/cms/InboxPage';
 import { INBOXES } from './pages/admin/cms/inboxes';
 import SiteSettings from './pages/admin/cms/SiteSettings';
 import PublicHome from './pages/public/Home';
-import ContentPage from './pages/public/ContentPage';
-import Products from './pages/public/Products';
-import ProductDetail from './pages/public/ProductDetail';
-import Projects from './pages/public/Projects';
-import News from './pages/public/News';
-import NewsDetail from './pages/public/NewsDetail';
-import Careers from './pages/public/Careers';
-import JobDetail from './pages/public/JobDetail';
-import BecomeDistributor from './pages/public/BecomeDistributor';
-import PublicDistributors from './pages/public/Distributors';
-import Contact from './pages/public/Contact';
-import Faq from './pages/public/Faq';
+
+const ContentPage = lazy(pages.content);
+const Products = lazy(pages.products);
+const ProductDetail = lazy(pages.product);
+const Projects = lazy(pages.projects);
+const News = lazy(pages.news);
+const NewsDetail = lazy(pages.newsDetail);
+const Careers = lazy(pages.careers);
+const JobDetail = lazy(pages.job);
+const BecomeDistributor = lazy(pages.become);
+const PublicDistributors = lazy(pages.distributors);
+const Contact = lazy(pages.contact);
+const Faq = lazy(pages.faq);
 
 const cms = (perm, el) => <RequirePerm perm={perm}>{el}</RequirePerm>;
 
