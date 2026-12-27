@@ -1,18 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiPhone, FiArrowLeft, FiCheckCircle, FiAlertCircle, FiInfo, FiShield } from 'react-icons/fi';
-import { FcGoogle } from 'react-icons/fc';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiPhone, FiArrowLeft, FiArrowRight, FiCheckCircle, FiAlertCircle, FiInfo, FiShield } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import api, { errCode, errMsg } from '../../services/api';
 import { mockRegister, REGISTER_IS_DEMO } from './mockRegister';
 import './auth.css';
 
-// Put your photos in frontend/public/auth/. Missing files simply show the dark gradient.
-const IMAGES = ['/auth/bg-1.jpg', '/auth/bg-2.jpg', '/auth/bg-3.jpg'];
 const PATHS = { login: '/login', register: '/register', forgot: '/forgot-password' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^(\+251|251|0)?[79]\d{8}$/;
-let lastSlide = 0; // keeps the picture when switching between login and sign-up
 
 // ---------- small pieces ----------
 function Field({ id, label, icon: Icon, error, right, ...props }) {
@@ -62,15 +58,6 @@ function Note({ note }) {
   return <div className={`fa-note ${note.type}`} role={note.type === 'error' ? 'alert' : 'status'}><Icon /><span>{note.text}</span></div>;
 }
 
-function GoogleButton({ push }) {
-  return (
-    <>
-      <div className="fa-or">or</div>
-      <button type="button" className="fa-btn ghost" onClick={() => push('info', 'Google sign-in is not available yet.')}><FcGoogle size={20} /> Continue with Google</button>
-    </>
-  );
-}
-
 // ---------- forms ----------
 function LoginForm({ go, push }) {
   const { login } = useAuth();
@@ -105,8 +92,8 @@ function LoginForm({ go, push }) {
 
   return (
     <form className="fa-form" onSubmit={submit} noValidate>
-      <h2 className="fa-title">Welcome back</h2>
-      <p className="fa-sub">Sign in to the FAF platform.</p>
+      <h1 className="fa-title">Sign In to FAF Enterprise</h1>
+      <p className="fa-sub">Access your manufacturing, sales, and supply chain dashboard</p>
       <Field id="l-email" label="Email" icon={FiMail} type="email" autoComplete="username" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errs.email} autoFocus={!saved} />
       <PasswordField id="l-pw" label="Password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} error={errs.password} />
       {needsOtp && <Field id="l-otp" label="Authenticator code" icon={FiShield} inputMode="numeric" maxLength={6} placeholder="6 digits" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} error={errs.otp} autoFocus />}
@@ -114,9 +101,10 @@ function LoginForm({ go, push }) {
         <label className="fa-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label>
         <button type="button" className="fa-link" onClick={() => go('forgot')}>Forgot password?</button>
       </div>
-      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy}>{busy ? 'Signing in' : 'Log in'}</button>
-      <GoogleButton push={push} />
-      <p className="fa-foot">New to FAF? <button type="button" className="fa-link" onClick={() => go('register')}>Register here</button></p>
+      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy}>{busy ? 'Signing in' : <>Sign In to Account <FiArrowRight className="fa-arrow" /></>}</button>
+      <div className="fa-or">or</div>
+      <Link to="/become-a-distributor" className="fa-btn ghost">Request Access / Register as Vendor</Link>
+      <p className="fa-foot">Multi-factor authentication supported</p>
     </form>
   );
 }
@@ -197,34 +185,8 @@ export default function AuthPage({ mode: initial = 'login' }) {
   const { user, loading } = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
-  const root = useRef(null);
-  const [slide, setSlide] = useState(lastSlide);
-  const [logoOk, setLogoOk] = useState(true);
   const [note, setNote] = useState(null);
   const mode = Object.keys(PATHS).find((k) => PATHS[k] === loc.pathname) || initial;
-
-  useEffect(() => { lastSlide = slide; }, [slide]);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => setSlide((s) => (s + 1) % IMAGES.length), 7000);
-    return () => clearInterval(id);
-  }, []);
-
-  // subtle parallax (mouse only, one update per frame)
-  useEffect(() => {
-    const el = root.current;
-    if (!el || window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let raf = 0;
-    const move = (e) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty('--px', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
-        el.style.setProperty('--py', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
-      });
-    };
-    window.addEventListener('mousemove', move);
-    return () => { window.removeEventListener('mousemove', move); cancelAnimationFrame(raf); };
-  }, []);
 
   if (!loading && user) return <Navigate to="/app" replace />;
 
@@ -233,34 +195,16 @@ export default function AuthPage({ mode: initial = 'login' }) {
   const Form = mode === 'register' ? RegisterForm : mode === 'forgot' ? ForgotForm : LoginForm;
 
   return (
-    <div className="fa-auth" ref={root}>
-      <div className="fa-slides" aria-hidden="true">
-        {IMAGES.map((src, i) => <div key={src} className={`fa-slide ${i === slide ? 'on' : ''}`} style={{ backgroundImage: `url(${src})` }} />)}
-      </div>
-      <div className="fa-shade" /><div className="fa-grain" /><div className="fa-divider" />
-
-      <section className="fa-left">
+    <div className="fa-auth">
+      <i className="fa-bubble b1" /><i className="fa-bubble b2" /><i className="fa-bubble b3" />
+      <div className="fa-panel">
         <Link to="/" className="fa-brand" aria-label="FAF Sanitary, back to website">
-          {logoOk ? <img className="fa-logo-img" src="/logo.png" alt="FAF" onError={() => setLogoOk(false)} /> : <span className="fa-logo-mark">FAF</span>}
-          <span><strong>FAF Sanitary</strong><small>Manufacturing PLC</small></span>
+          <img src="/logo.png" alt="FAF" />
+          <span>FAF SANITARY</span><small>MANUFACTURING PLC</small>
         </Link>
-        <div className="fa-hero">
-          <span className="fa-eyebrow">Made in Ethiopia</span>
-          <h1>Redefining Comfort.<br /><em>Elevating Everyday Living.</em></h1>
-          <p>FAF Sanitary Manufacturing PLC designs and produces toilets, basins, bathtubs, taps, pipes and fittings, built to last and tested for quality before they reach your home or project.</p>
-        </div>
-        <div className="fa-meta">
-          <div className="fa-dots">{IMAGES.map((s, i) => <button key={s} className={i === slide ? 'on' : ''} onClick={() => setSlide(i)} aria-label={`Show picture ${i + 1}`} />)}</div>
-          <span>&copy; {new Date().getFullYear()} FAF Sanitary Manufacturing PLC</span>
-        </div>
-      </section>
-
-      <section className="fa-right">
-        <div className="fa-panel">
-          <Note note={note} />
-          <Form key={mode} go={go} push={push} />
-        </div>
-      </section>
+        <Note note={note} />
+        <Form key={mode} go={go} push={push} />
+      </div>
     </div>
   );
 }
