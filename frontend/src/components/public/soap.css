@@ -1,2 +1,2 @@
-.lx-render { margin: 0; width: 100%; height: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; }
-.lx-render img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 60%; }
+.lx-render { margin: 0; width: 100%; height: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; }
+.lx-render img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }

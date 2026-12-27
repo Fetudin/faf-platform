@@ -14,3 +14,9 @@
   .ps-photo { object-position: 68% bottom; }
   .ps-shade { background: linear-gradient(180deg, rgba(7,4,3,.7), transparent 55%); }
 }
+.ps-media { position: absolute; inset: 0; display: block; touch-action: pan-y; }
+.ps-media.own .ps-photo { object-position: 100% 50%; }
+@media (max-width: 800px) {
+  .ps-media.own { background: #8a4a12; }
+  .ps-media.own .ps-photo { object-fit: contain; object-position: center bottom; padding-bottom: 70px; }
+}
