@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Intro from '../public/Intro';
 import { Skeleton } from '../public/Async';
 import { motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { prefetch } from '../../routes/publicPages';
@@ -48,6 +49,7 @@ function Shell() {
 
   return (
     <div className="pub">
+      <Intro />
       <header className={`pub-header ${loc.pathname === '/' && !scrolled && !open ? 'over' : ''}`}>
         <div className="pub-container">
           <Link to="/" className="pub-logo">FAF <span>Sanitary</span></Link>

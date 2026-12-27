@@ -1,0 +1,6 @@
+.intro { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #16402d, #07150e 70%); color: #fff; cursor: pointer; overflow: hidden; }
+.intro-word { display: flex; overflow: hidden; font: 800 clamp(72px, 18vw, 190px)/1.1 system-ui, sans-serif; font-style: italic; padding: 0 16px; }
+.intro-word span { display: inline-block; }
+.intro b { width: min(420px, 70vw); height: 3px; background: linear-gradient(90deg, transparent, #C9A34A, transparent); }
+.intro p { margin: 18px 0 0; font-size: clamp(10px, 2.4vw, 15px); color: #E6CF94; text-align: center; white-space: nowrap; }
+.intro-ring { position: absolute; width: 40vmin; height: 40vmin; border-radius: 50%; border: 2px solid #C9A34A; }

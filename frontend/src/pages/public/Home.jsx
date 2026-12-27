@@ -4,6 +4,7 @@ import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
 import { DIVISIONS, divisionOf, isMugoCategory } from '../../config/catalog';
 import { MUGO_MEDIA } from '../../config/media';
+import Range from '../../components/public/Range';
 import ImageReveal from '../../components/public/ImageReveal';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
@@ -55,6 +56,8 @@ export default function Home() {
                 <CategoryTiles division={d} categories={categories.filter((c) => divisionOf(c).key === d.key)} />
               </div></section>
             ))}
+
+            <Range />
 
             <section className="lx-mugo"><div className="pub-container lx-split">
               <Reveal>
