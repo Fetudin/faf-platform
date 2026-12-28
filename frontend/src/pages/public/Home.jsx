@@ -1,8 +1,8 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useApi } from '../../services/useApi';
 import { tr, fmtDate } from '../../lib/tr';
-import { DIVISIONS, divisionOf, isMugoCategory } from '../../config/catalog';
+import { DIVISIONS, divisionOf, isMugoCategory, visibleCategories, visibleProducts } from '../../config/catalog';
 import { MUGO_MEDIA } from '../../config/media';
 import Range from '../../components/public/Range';
 import ImageReveal from '../../components/public/ImageReveal';
@@ -20,15 +20,14 @@ export default function Home() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { data, loading, error, reload } = useApi('/public/home');
-  const all = useApi('/public/products', { page: 1, limit: 1 });
   const places = useApi('/public/distributors/locations');
-  const categories = (data && data.categories) || [];
+  const categories = visibleCategories(data && data.categories);
+  const featured = visibleProducts(data && data.featured);
   const mugoCat = categories.find(isMugoCategory);
   const mugo = useApi(mugoCat ? '/public/products' : null, mugoCat ? { category: mugoCat.slug, page: 1, limit: 8 } : undefined);
 
   // Only real figures from the API. Zero or missing values are hidden.
   const stats = [
-    ['statProducts', all.meta && all.meta.total],
     ['statCategories', categories.length],
     ['statDistributors', places.data && places.data.length],
   ].filter((s) => s[1] > 0);
@@ -52,7 +51,7 @@ export default function Home() {
           <>
             {DIVISIONS.map((d) => (
               <section key={d.key} className={`lx-section ${d.tone === 'mugo' ? 'mugo' : ''}`}><div className="pub-container">
-                <SectionHead eyebrow={t(`lux.div.${d.key}.eyebrow`)} title={t(`lux.div.${d.key}.title`)} text={t(`lux.div.${d.key}.text`)} />
+                <SectionHead eyebrow={t(`lux.div.${d.key}.eyebrow`)} title={t(`lux.div.${d.key}.title`)} text={d.key === 'other' ? undefined : t(`lux.div.${d.key}.text`)} />
                 <CategoryTiles division={d} categories={categories.filter((c) => divisionOf(c).key === d.key)} />
               </div></section>
             ))}
@@ -74,17 +73,17 @@ export default function Home() {
             {MUGO_MEDIA.packaging.length > 0 && <div className="pub-container lx-packs">{MUGO_MEDIA.packaging.map((u) => <img key={u} src={u} alt="MUGO" loading="lazy" />)}</div>}
             </section>
 
-            {data.featured.length > 0 && (
+            {featured.length > 0 && (
               <section className="lx-section alt"><div className="pub-container">
                 <SectionHead title={t('home.featured')} />
-                <Carousel>{data.featured.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</Carousel>
+                <Carousel>{featured.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</Carousel>
               </div></section>
             )}
 
-            <section className="lx-section"><div className="pub-container">
+            <section className="lx-section why"><div className="pub-container">
               <SectionHead title={t('home.why')} />
               <div className="lx-values">
-                {['f1', 'f2', 'f3'].map((k, i) => <Reveal key={k} delay={i * 0.1}><span>0{i + 1}</span><h3>{t(`home.${k}t`)}</h3><p>{t(`home.${k}d`)}</p></Reveal>)}
+                {['f1', 'f2', 'f3'].map((k, i) => <Reveal key={k} delay={i * 0.1}><span>0{i + 1}</span><img src={`/renders/why-${i + 1}.png`} alt="" loading="lazy" /><h3>{t(`home.${k}t`)}</h3><p>{t(`home.${k}d`)}</p></Reveal>)}
               </div>
             </div></section>
 

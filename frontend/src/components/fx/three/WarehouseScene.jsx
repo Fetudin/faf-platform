@@ -42,7 +42,7 @@ function Rack({ pos }) {
         <mesh key={l} position={[0, SHELF(l), 0]}>
           <boxGeometry args={[w, 0.05, 0.85]} />
           <meshStandardMaterial color="#0f1f4a" emissive="#1d4ed8" emissiveIntensity={0.25} metalness={0.6} roughness={0.4} />
-          <Edges color="#22d3ee" threshold={15} />
+          <Edges color="#e2c27a" threshold={15} />
         </mesh>
       ))}
     </group>
@@ -101,8 +101,8 @@ export default function WarehouseScene({ items, selectedId, onSelect }) {
     <Canvas camera={{ position: [9, 7.5, 11], fov: 45 }} dpr={[1, 1.5]} onPointerMissed={() => onSelect(null)}>
       <ambientLight intensity={0.65} />
       <directionalLight position={[6, 10, 6]} intensity={1.1} />
-      <pointLight position={[-6, 4, -4]} intensity={40} color="#22d3ee" />
-      <pointLight position={[6, 3, 6]} intensity={30} color="#8b5cf6" />
+      <pointLight position={[-6, 4, -4]} intensity={40} color="#e2c27a" />
+      <pointLight position={[6, 3, 6]} intensity={30} color="#8a6a24" />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
         <planeGeometry args={[size, size]} />

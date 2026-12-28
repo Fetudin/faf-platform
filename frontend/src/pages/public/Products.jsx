@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useApi } from '../../services/useApi';
 import { useSite } from '../../context/SiteContext';
 import { tr, safeUrl } from '../../lib/tr';
-import { DIVISIONS, divisionOf, isMugoCategory } from '../../config/catalog';
+import { DIVISIONS, divisionOf, isMugoCategory, visibleCategories, visibleProducts } from '../../config/catalog';
 import { DIVISION_BANNERS } from '../../config/media';
 import Seo from '../../components/public/Seo';
 import Async from '../../components/public/Async';
@@ -17,18 +17,29 @@ export function CategoryTiles({ division, categories }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const planned = division.planned.filter(([, re]) => !categories.some((c) => re.test(c.slug)));
+  const toProducts = () => { const el = document.getElementById('all-products'); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
+  const pictureFor = (slug) => (division.planned.find(([, re]) => re.test(slug)) || [])[2];
   return (
     <div className="lx-tiles">
-      {categories.map((c, i) => (
-        <Reveal key={c.id} delay={(i % 3) * 0.08}>
-          <Link to={`/products?category=${c.slug}`} className="lx-tile">
-            {c.imageUrl && <img src={c.imageUrl} alt="" loading="lazy" />}
-            <strong>{tr(c.name, lang)}</strong>
+      {categories.map((c, i) => {
+        const img = c.imageUrl || pictureFor(c.slug);
+        return (
+          <Reveal key={c.id} delay={(i % 3) * 0.08}>
+            <Link to={`/products?category=${c.slug}`} className="lx-tile">
+              {img && <img src={img} alt="" loading="lazy" />}
+              <strong>{tr(c.name, lang)}</strong>
+            </Link>
+          </Reveal>
+        );
+      })}
+      {planned.map(([key, , img], i) => (
+        <Reveal key={key} delay={(i % 3) * 0.08}>
+          <Link to="/products" onClick={toProducts} className="lx-tile">
+            <img src={img} alt="" loading="lazy" />
+            <strong>{t(`lux.planned.${key}`)}</strong>
+            <small>{t(`lux.plannedText.${key}`)}</small>
           </Link>
         </Reveal>
-      ))}
-      {planned.map(([key]) => (
-        <div key={key} className="lx-tile soon"><strong>{t(`lux.planned.${key}`)}</strong><small>{t('lux.soon')}</small></div>
       ))}
     </div>
   );
@@ -47,7 +58,8 @@ export default function Products() {
   const cats = useApi('/public/categories');
   const { data, meta, loading, error, reload } = useApi('/public/products', { search: q || undefined, category: category || undefined, page, limit: 12 });
   const catalog = safeUrl(site['site.catalog_url']);
-  const list = cats.data || [];
+  const list = visibleCategories(cats.data);
+  const items = visibleProducts(data);
   const current = list.find((c) => c.slug === category);
   const division = current && divisionOf(current);
   const mugo = isMugoCategory(current);
@@ -92,10 +104,10 @@ export default function Products() {
         </div></section>
       ))}
 
-      <section className="lx-section alt"><div className="pub-container">
+      <section className="lx-section alt" id="all-products"><div className="pub-container">
         {!category && !q && <SectionHead title={t('lux.allProducts')} />}
         <Async loading={loading} error={error} reload={reload}>
-          {data && data.length === 0 ? <p className="lx-empty">{t('common.none')}</p> : <div className="lx-grid">{(data || []).map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</div>}
+          {data && items.length === 0 ? <p className="lx-empty">{t('common.none')}</p> : <div className="lx-grid">{items.map((p, i) => <ProductCard key={p.id} p={p} index={i} />)}</div>}
           <Pagination meta={meta} onPage={(n) => upd({ page: String(n) })} />
         </Async>
       </div></section>

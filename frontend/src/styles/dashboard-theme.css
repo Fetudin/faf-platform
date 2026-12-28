@@ -1,16 +1,16 @@
 .fx{
-  --bg:#050816; --panel:rgba(15,23,42,.55); --line:rgba(96,165,250,.18);
-  --blue:#3b82f6; --cyan:#22d3ee; --violet:#8b5cf6; --green:#34d399; --red:#f87171; --amber:#fbbf24;
-  --text:#e6edf7; --muted:#8b9bb8;
+  --bg:#0c1310; --panel:rgba(26,35,30,.55); --line:rgba(201,163,74,.18);
+  --blue:#c9a34a; --cyan:#e2c27a; --violet:#8a6a24; --green:#34d399; --red:#f87171; --amber:#fbbf24;
+  --text:#f2eee4; --muted:#9fada4;
   color:var(--text); position:relative; overflow:hidden; padding:24px; border-radius:22px;
   background:
-    radial-gradient(900px 500px at 10% -10%, rgba(59,130,246,.22), transparent 60%),
-    radial-gradient(700px 400px at 100% 0%, rgba(139,92,246,.16), transparent 60%),
+    radial-gradient(900px 500px at 10% -10%, rgba(201,163,74,.22), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(79,140,108,.16), transparent 60%),
     var(--bg);
 }
 .fx::before{
   content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
-  background-image:linear-gradient(rgba(96,165,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.07) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(201,163,74,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,163,74,.07) 1px,transparent 1px);
   background-size:44px 44px; animation:fxgrid 22s linear infinite;
 }
 @keyframes fxgrid{to{background-position:44px 44px}}
@@ -20,11 +20,11 @@
   position:relative; overflow:hidden; border-radius:18px; padding:18px;
   background:var(--panel); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border:1px solid var(--line);
-  box-shadow:0 0 0 1px rgba(255,255,255,.02) inset, 0 12px 40px rgba(2,6,23,.55);
+  box-shadow:0 0 0 1px rgba(255,255,255,.02) inset, 0 12px 40px rgba(4,9,6,.55);
 }
 .glass::before{
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(59,130,246,.16), transparent 45%);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(201,163,74,.16), transparent 45%);
 }
 
 .fx h1,.fx h2,.fx h3{margin:0}
@@ -40,8 +40,8 @@
 
 .stat{display:flex;gap:14px;align-items:center}
 .stat-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(34,211,238,.15));
-  border:1px solid var(--line);box-shadow:0 0 22px rgba(59,130,246,.35)}
+  background:linear-gradient(135deg,rgba(201,163,74,.35),rgba(226,194,122,.15));
+  border:1px solid var(--line);box-shadow:0 0 22px rgba(201,163,74,.35)}
 .stat-val{font-size:26px;font-weight:700;margin-top:2px}
 .delta{font-size:12px;font-weight:600}
 .delta.up{color:var(--green)}.delta.down{color:var(--red)}
@@ -51,7 +51,7 @@
 .hero-text{position:absolute;left:24px;bottom:22px;max-width:55%;pointer-events:none}
 .hero-text h2{font-size:28px;line-height:1.15}
 .hero-pills{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.pill{padding:5px 12px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:rgba(15,23,42,.6)}
+.pill{padding:5px 12px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:rgba(26,35,30,.6)}
 
 .alert-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(148,163,184,.15)}
 .alert-row:last-child{border:0}

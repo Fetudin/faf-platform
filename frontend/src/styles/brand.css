@@ -226,3 +226,21 @@ html[data-theme="dark"] .pub { --cream: #111A16; --mugo-bg: #221B12; --mugo-ink:
 .lx-progress i { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; }
 .ps-slide { touch-action: pan-y; cursor: grab; }
 @media (prefers-reduced-motion: reduce) { .lx-reveal, .lx-skel { animation: none !important; } }
+/* picture cards */
+.lx-tile img + strong { margin-top: auto; }
+.lx-tile small { position: relative; color: #eadfcf; font-size: 14px; }
+.lx-tile:has(img)::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(24,17,10,.92) 75%); }
+.lx-tile strong, .lx-tile small { z-index: 1; }
+/* Why FAF */
+.lx-section.why { background: #0d1411; color: #f2eee4; }
+.lx-section.why h2 { color: #f2eee4; }
+.why .lx-values { gap: 28px; }
+.why .lx-values > div { position: relative; height: 100%; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 26px; background: #171d1a; transition: border-color .3s, transform .3s; }
+.why .lx-values > div:hover { border-color: rgba(201,163,74,.6); transform: translateY(-6px); }
+.why .lx-values span { position: absolute; top: 22px; left: 26px; font-size: 36px; }
+.why .lx-values img { display: block; width: 190px; height: 170px; object-fit: contain; margin: 6px auto 16px; }
+.why .lx-values p { color: #9fada4; }
+/* picture on top, name underneath */
+.lx-tile:has(img) { aspect-ratio: 1; background: #1f1a12; }
+.lx-tile:has(img) img { height: 70%; }
+.lx-tile:has(img)::after { inset: 46% 0 auto; height: 24%; background: linear-gradient(transparent, #1f1a12); }

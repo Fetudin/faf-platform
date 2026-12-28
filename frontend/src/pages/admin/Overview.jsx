@@ -19,7 +19,7 @@ class SceneGuard extends Component {
   render() { return this.state.bad ? null : this.props.children }
 }
 
-const COLORS = ['#3b82f6', '#22d3ee', '#8b5cf6', '#34d399', '#fbbf24']
+const COLORS = ['#c9a34a', '#e2c27a', '#8a6a24', '#34d399', '#fbbf24']
 const tip = {
   contentStyle: { background: 'rgba(5,8,22,.92)', border: '1px solid rgba(96,165,250,.3)', borderRadius: 12, color: '#e6edf7' },
   labelStyle: { color: '#8b9bb8' },
@@ -83,16 +83,16 @@ function OverviewInner() {
               <AreaChart data={d.salesTrend}>
                 <defs>
                   <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.6} />
-                    <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#c9a34a" stopOpacity={0.6} />
+                    <stop offset="100%" stopColor="#c9a34a" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
                 <XAxis dataKey="m" stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <YAxis stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <Tooltip {...tip} />
-                <Area type="monotone" dataKey="target" stroke="#8b5cf6" strokeDasharray="5 5" fill="none" />
-                <Area type="monotone" dataKey="sales" stroke="#22d3ee" strokeWidth={2.5} fill="url(#gs)" />
+                <Area type="monotone" dataKey="target" stroke="#8a6a24" strokeDasharray="5 5" fill="none" />
+                <Area type="monotone" dataKey="sales" stroke="#e2c27a" strokeWidth={2.5} fill="url(#gs)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -122,7 +122,7 @@ function OverviewInner() {
                 <YAxis stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <Tooltip {...tip} />
                 <Bar dataKey="target" fill="rgba(139,92,246,.45)" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="output" fill="#22d3ee" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="output" fill="#e2c27a" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -22,10 +22,10 @@ function Rings() {
   return (
     <>
       <mesh ref={a} rotation={[Math.PI / 2.4, 0, 0]}>
-        <torusGeometry args={[2.1, 0.012, 16, 220]} /><meshBasicMaterial color="#22d3ee" />
+        <torusGeometry args={[2.1, 0.012, 16, 220]} /><meshBasicMaterial color="#e2c27a" />
       </mesh>
       <mesh ref={b} rotation={[Math.PI / 1.8, 0.4, 0]}>
-        <torusGeometry args={[2.6, 0.01, 16, 220]} /><meshBasicMaterial color="#8b5cf6" />
+        <torusGeometry args={[2.6, 0.01, 16, 220]} /><meshBasicMaterial color="#8a6a24" />
       </mesh>
     </>
   )
@@ -44,7 +44,7 @@ function Crates({ count = 16 }) {
       {items.map((it, i) => (
         <mesh key={i} position={it.pos}>
           <boxGeometry args={[it.s, it.s, it.s]} />
-          <meshStandardMaterial color="#60a5fa" emissive="#2563eb" emissiveIntensity={0.9} metalness={0.6} roughness={0.3} />
+          <meshStandardMaterial color="#e2c27a" emissive="#8a6a24" emissiveIntensity={0.9} metalness={0.6} roughness={0.3} />
         </mesh>
       ))}
     </group>
@@ -55,8 +55,8 @@ export default function HeroScene() {
   return (
     <Canvas camera={{ position: [0, 0, 6.2], fov: 50 }} dpr={[1, 1.5]}>
       <ambientLight intensity={0.5} />
-      <pointLight position={[5, 4, 5]} intensity={60} color="#22d3ee" />
-      <pointLight position={[-5, -3, 3]} intensity={50} color="#8b5cf6" />
+      <pointLight position={[5, 4, 5]} intensity={60} color="#e2c27a" />
+      <pointLight position={[-5, -3, 3]} intensity={50} color="#8a6a24" />
       <Stars radius={40} depth={30} count={1200} factor={3} fade speed={1} />
       <Core /><Rings /><Crates />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.6} />

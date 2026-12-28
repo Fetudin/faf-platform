@@ -57,15 +57,15 @@ export default function PortalDashboard() {
               <AreaChart data={d.trend}>
                 <defs>
                   <linearGradient id="pxg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#22d3ee" stopOpacity={0.55} />
-                    <stop offset="100%" stopColor="#22d3ee" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#e2c27a" stopOpacity={0.55} />
+                    <stop offset="100%" stopColor="#e2c27a" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
                 <XAxis dataKey="m" stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <YAxis stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <Tooltip {...tip} />
-                <Area type="monotone" dataKey="purchases" stroke="#22d3ee" strokeWidth={2.5} fill="url(#pxg)" />
+                <Area type="monotone" dataKey="purchases" stroke="#e2c27a" strokeWidth={2.5} fill="url(#pxg)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -100,7 +100,7 @@ export default function PortalDashboard() {
                 <XAxis dataKey="m" stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <YAxis stroke="#8b9bb8" tickLine={false} axisLine={false} />
                 <Tooltip {...tip} />
-                <Bar dataKey="units" fill="#3b82f6" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="units" fill="#c9a34a" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
