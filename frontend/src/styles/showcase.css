@@ -1,12 +1,26 @@
-.vh { position: relative; overflow: hidden; margin-top: -73px; height: 100vh; min-height: 560px; background: #04121a; color: #fff; }
-.vh-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vh-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(3,14,22,.65), transparent 22%, transparent 70%, rgba(3,14,22,.75)); }
-.vh-copy { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-right: 72px; }
-.vh-copy h1 { margin: 0; font-size: clamp(18px, 2vw, 28px); color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
-.vh-pause { position: absolute; right: 20px; bottom: 30px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.35); color: #fff; cursor: pointer; font-size: 11px; }
-/* phones: show the whole wide video instead of cutting off its sides */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
+.ps { position: relative; overflow: hidden; margin-top: -73px; min-height: 640px; height: 100vh; max-height: 900px; display: flex; align-items: center; background: #1b130b; color: #F6EBD6; }
+.ps-media { position: absolute; inset: 0; touch-action: pan-y; }
+.ps-blur { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(50px) brightness(.28) sepia(.45); }
+.ps-frame { position: absolute; top: 0; bottom: 0; right: 0; width: 64%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.ps-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.ps-media.tall .ps-frame { width: 52%; }
+.ps-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(22,15,8,.85), rgba(22,15,8,.5) 35%, transparent 58%), linear-gradient(180deg, rgba(15,10,5,.6), transparent 18%); }
+.ps-copy { position: relative; pointer-events: none; }
+.ps-copy > div { max-width: 640px; }
+.ps-copy a { pointer-events: auto; }
+.ps-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #E2C27A; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+.ps h1 { margin: 18px 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: clamp(44px, 7.2vw, 100px); line-height: 1; color: #F8EBD0; }
+.ps p { margin: 0 0 28px; font-size: clamp(16px, 1.6vw, 21px); }
+.ps-tags { display: inline-flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; margin: 26px 0 0; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(226,194,122,.35); background: rgba(255,255,255,.06); font-size: 13px; }
+.ps-tags li + li::before { content: '\2022'; margin-right: 18px; color: #E2C27A; }
+.ps-dots { position: absolute; bottom: 28px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+.ps-dots button { width: 40px; height: 4px; border: 0; padding: 0; background: rgba(255,255,255,.4); cursor: pointer; }
+.ps-dots button.on { background: #C9A34A; }
 @media (max-width: 800px) {
-  .vh { height: 82vh; min-height: 480px; }
-  .vh-media { object-fit: contain; }
-  .vh-copy { justify-content: flex-start; }
+  .ps { height: auto; min-height: 100vh; max-height: none; align-items: flex-end; padding-bottom: 64px; }
+  .ps-frame, .ps-media.tall .ps-frame { width: 100%; bottom: auto; height: 50%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .ps-shade { background: linear-gradient(180deg, rgba(15,10,5,.55), transparent 16%, transparent 40%, rgba(22,15,8,.8) 58%); }
+  .ps h1 { font-size: clamp(40px, 12vw, 60px); margin: 12px 0; }
+  .ps-copy { padding-top: 46vh; }
 }
