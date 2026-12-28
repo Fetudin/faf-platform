@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api, { errMsg } from '../../services/api';
 import { useToast } from '../../components/common/Toast';
+import { MyReport } from '../../components/attendance/Attendance';
 import FormModal from '../erp/FormModal';
 import { Status, money, day } from '../erp/ErpList';
 
@@ -87,6 +88,7 @@ export default function MySpace() {
 
       <div className="card">
         <h2>Attendance this month</h2>
+        <MyReport />
         <div className="table-wrap"><table className="table">
           <thead><tr><th>Date</th><th>In</th><th>Out</th><th>Status</th></tr></thead>
           <tbody>

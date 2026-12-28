@@ -89,6 +89,7 @@ export default function PortalLayout() {
         <header className="dx-top" ref={topRef}>
           <button className="dx-iconbtn dx-menu-btn" onClick={() => setOpen(true)} aria-label="Open menu"><FiMenu /></button>
           <div className="dx-top-right">
+            <button type="button" className="dx-iconbtn" onClick={() => window.print()} title="Save this page as PDF" aria-label="Save this page as PDF">PDF</button>
             <div style={{ position: 'relative' }}>
               <button className="dx-iconbtn" aria-label="Notifications" onClick={() => { setBell(!bell); setUserMenu(false); }}>
                 <FiBell />

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FiPlus } from 'react-icons/fi';
+import { FiDownload, FiPlus } from 'react-icons/fi';
+import { downloadPdf, fetchAll, textOf } from '../../lib/pdf';
+import { ReportPicker, loadStaff } from '../../components/attendance/Attendance';
 import api, { errMsg } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../components/common/Toast';
@@ -20,7 +22,8 @@ export const Status = ({ v }) => {
 // config: { module, title, subtitle, endpoint, columns, rows?, actions:[{label,path,perm,when,danger}],
 //           create:{ title, endpoint, fields, build? }, forms:[{label,perm,when,title,endpoint(row),fields|prepare(row),initial?(row),build?(vals,row)}] }
 export default function ErpList({ config }) {
-  const { has } = useAuth();
+  const { has, user } = useAuth();
+  const [exporting, setExporting] = useState(false);
   const toast = useToast();
   const [rows, setRows] = useState([]);
   const [meta, setMeta] = useState(null);
@@ -60,6 +63,16 @@ export default function ErpList({ config }) {
     load();
   };
 
+  const exportPdf = async () => {
+    setExporting(true);
+    try {
+      const all = await fetchAll(api, config.endpoint);
+      const list = config.rows ? config.rows(all) : all;
+      downloadPdf({ title: config.title, subtitle: `${list.length} records`, by: user.fullName,
+        tables: [{ columns: config.columns.map((c) => c.label), rows: list.map((r) => config.columns.map((c) => textOf(c.render(r)))) }] });
+    } catch (e) { toast.error(errMsg(e)); } finally { setExporting(false); }
+  };
+
   const acts = (config.actions || []).filter((a) => has(config.module, a.perm));
   const forms = (config.forms || []).filter((f) => has(config.module, f.perm));
   const hasRowActions = acts.length > 0 || forms.length > 0;
@@ -69,8 +82,10 @@ export default function ErpList({ config }) {
     <>
       <div className="page-head">
         <div><h1>{config.title}</h1><p className="muted" style={{ margin: 0 }}>{config.subtitle}</p></div>
+        <button className="btn" disabled={exporting} onClick={exportPdf}><FiDownload /> {exporting ? 'Preparing...' : 'Download PDF'}</button>
         {canCreate && <button className="btn btn-primary" onClick={() => openForm({ ...config.create, endpoint: () => config.create.endpoint }, null)}><FiPlus /> {config.create.label || 'New'}</button>}
       </div>
+      {config.endpoint === '/hr/attendance' && <div className="card"><h2 style={{ marginTop: 0 }}>Attendance report</h2><ReportPicker load={loadStaff} /></div>}
       <div className="card">
         <div className="table-wrap">
           <table className="table">

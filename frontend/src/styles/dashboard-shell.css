@@ -130,3 +130,12 @@
 /* same dark green and gold as the website, also for shared cards, tables and forms */
 .dx-root{--bg:#141c18;--bg-muted:#0c1310;--text:#f2eee4;--text-muted:#9fada4;--border:#2a382f;--primary:#c9a34a;--primary-dark:#a8842f;--primary-light:#2a2716;--accent:#e2c27a;--info:#e2c27a;background:#0c1310}
 .dx-root .btn-primary{color:#1a1408}
+
+/* "PDF" button in the top bar: print only the page, in black on white */
+@media print {
+  .dx-root, .dx-root * { color:#111 !important; background:transparent !important; box-shadow:none !important; text-shadow:none !important; -webkit-text-fill-color:#111 !important; }
+  .dx-root { display:block; background:#fff !important; }
+  .dx-side, .dx-top, .dx-backdrop, .dx-root button, .hub-find, .hub-orb { display:none !important; }
+  .dx-content { padding:0; }
+  .dx-root .table-wrap { overflow:visible !important; }
+}

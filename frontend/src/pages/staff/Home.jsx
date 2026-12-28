@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiSearch } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import { visibleMenu } from '../../config/menu';
+import CheckInCard from '../../components/attendance/Attendance';
 import '../../styles/home-hub.css';
 
 const greet = () => {
@@ -54,6 +55,8 @@ export default function Home() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a tool..." aria-label="Find a tool" />
         </label>
       </motion.section>
+
+      <CheckInCard />
 
       {user.type === 'DISTRIBUTOR' && (
         <div className="hub-note">

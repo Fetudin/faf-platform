@@ -123,6 +123,8 @@ export default function AppLayout() {
         <header className="dx-top" ref={topRef}>
           <button className="dx-iconbtn dx-menu-btn" onClick={() => setOpen(true)} aria-label="Open menu"><FiMenu /></button>
 
+          <button type="button" className="dx-iconbtn" onClick={() => window.print()} title="Save this page as PDF" aria-label="Save this page as PDF">PDF</button>
+
           <div className="dx-search">
             <FiSearch className="dx-si" />
             <input
