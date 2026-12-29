@@ -2,6 +2,7 @@ import { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Intro from '../public/Intro';
+import { useTx } from '../../i18n/phrases';
 import { Skeleton } from '../public/Async';
 import { motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { prefetch } from '../../routes/publicPages';
@@ -15,6 +16,7 @@ const NAV = [['/', 'home', true], ['/about', 'about'], ['/products', 'products']
 function Shell() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
+  const tx = useTx();
   const site = useSite();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
@@ -55,12 +57,14 @@ function Shell() {
           <Link to="/" className="pub-logo">FAF <span>Sanitary</span></Link>
           <nav className={`pub-nav ${open ? 'open' : ''}`} aria-label="Main">
             {NAV.map(([to, key, end]) => <NavLink key={to} to={to} end={end}>{t(`nav.${key}`)}</NavLink>)}
+            <button type="button" className="pub-nav-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <FiSun /> : <FiMoon />}</button>
           </nav>
           <div className="pub-actions">
             <Link to="/become-a-distributor" className="btn btn-primary btn-sm pub-cta">{t('nav.become')}</Link>
             <button className="btn btn-sm" onClick={() => i18n.changeLanguage(lang === 'am' ? 'en' : 'am')} aria-label="Change language">{lang === 'am' ? 'EN' : 'አማ'}</button>
-            <button className="btn btn-sm btn-icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">{theme === 'dark' ? <FiSun /> : <FiMoon />}</button>
-            <Link to="/login" className="btn btn-sm pub-login">{t('nav.login')}</Link>
+            <button className="btn btn-sm btn-icon pub-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">{theme === 'dark' ? <FiSun /> : <FiMoon />}</button>
+            <Link to="/login" className="btn btn-sm pub-login">{tx('Log in')}</Link>
+            <Link to="/register" className="btn btn-primary btn-sm pub-signup">{tx('Sign up')}</Link>
             <button className="btn btn-sm btn-icon pub-burger" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
           </div>
         </div>

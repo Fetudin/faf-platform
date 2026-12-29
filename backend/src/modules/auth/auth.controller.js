@@ -6,6 +6,7 @@ const ApiError = require('../../utils/ApiError');
 const asyncHandler = require('../../utils/asyncHandler');
 const { encrypt, decrypt, sha256, randomToken } = require('../../utils/crypto');
 const { record } = require('../audit/audit.service');
+const { notifyLogin } = require('../notifications/notify.service');
 const { loadUser, buildPrincipal, publicPrincipal, signToken } = require('../../middleware/auth');
 
 authenticator.options = { window: 1 };
@@ -46,6 +47,7 @@ exports.login = asyncHandler(async (req, res) => {
     prisma.loginHistory.create({ data: { userId: user.id, email, success: true, ip, userAgent } }),
   ]);
   await record(req, { userId: user.id, action: 'LOGIN', entity: 'User', entityId: user.id });
+  await notifyLogin(user);
 
   const principal = buildPrincipal(await loadUser(user.id));
   res.json({ data: { token: signToken(user), user: publicPrincipal(principal) } });

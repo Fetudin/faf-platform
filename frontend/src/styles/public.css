@@ -60,9 +60,20 @@
   .pub-burger { display: inline-flex; }
   .pub-nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 16px; }
   .pub-nav.open { display: flex; }
-  .pub-cta, .pub-login { display: none; }
+  .pub-cta { display: none; }
 }
 @media (max-width: 800px) {
   .pub-split, .pub-footer-grid { grid-template-columns: 1fr; }
   .pub-hero { padding: 56px 0; }
+}
+/* Log in and Sign up stay visible on every screen */
+.pub-nav-theme { display: none; }
+@media (min-width: 1101px) and (max-width: 1350px) { .pub-cta { display: none; } }
+@media (max-width: 600px) {
+  .pub-header .pub-container { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  .pub-logo { font-size: 16px; }
+  .pub-actions { gap: 5px; }
+  .pub-actions .btn { padding: 6px 8px; font-size: 13px; white-space: nowrap; }
+  .pub-theme { display: none; }
+  .pub-nav-theme { display: inline-flex; align-self: flex-start; padding: 8px 10px; background: none; border: 0; color: var(--text); cursor: pointer; }
 }

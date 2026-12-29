@@ -31,4 +31,18 @@ async function notifyDistributor(distributorId, payload) {
   const users = await prisma.user.findMany({ where: { distributorId, isActive: true, deletedAt: null }, select: { id: true } });
   await notifyUsers(users.map((u) => u.id), payload);
 }
-module.exports = { notifyUsers, notifyPermission, notifyDistributor };
+// Super Admins only; the person who logged in is not notified about themselves
+async function notifyLogin(user) {
+  try {
+    const admins = await prisma.user.findMany({
+      where: { isActive: true, deletedAt: null, id: { not: user.id }, roles: { some: { role: { name: 'Super Admin' } } } },
+      select: { id: true },
+    });
+    const time = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa', dateStyle: 'medium', timeStyle: 'short' });
+    await notifyUsers(admins.map((a) => a.id), { title: 'New login', body: `${user.fullName} (${user.email}) logged in, ${time}`, link: '/app/admin/audit' });
+  } catch (e) {
+    console.error('Notification failed:', e.message);
+  }
+}
+
+module.exports = { notifyUsers, notifyPermission, notifyDistributor, notifyLogin };

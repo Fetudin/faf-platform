@@ -1,3 +1,4 @@
+import { useTx } from '../../i18n/phrases';
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiPhone, FiArrowLeft, FiArrowRight, FiCheckCircle, FiAlertCircle, FiInfo, FiShield } from 'react-icons/fi';
@@ -12,15 +13,16 @@ const PHONE_RE = /^(\+251|251|0)?[79]\d{8}$/;
 
 // ---------- small pieces ----------
 function Field({ id, label, icon: Icon, error, right, ...props }) {
+  const tx = useTx();
   return (
     <div className={`fa-field ${error ? 'has-error' : ''}`}>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>{tx(label)}</label>
       <div className="fa-input">
         <Icon className="fa-ico" aria-hidden="true" />
-        <input id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...props} />
+        <input id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...props} placeholder={tx(props.placeholder)} />
         {right}
       </div>
-      {error && <span id={`${id}-err`} className="fa-err" role="alert">{error}</span>}
+      {error && <span id={`${id}-err`} className="fa-err" role="alert">{tx(error)}</span>}
     </div>
   );
 }
@@ -60,6 +62,7 @@ function Note({ note }) {
 
 // ---------- forms ----------
 function LoginForm({ go, push }) {
+  const tx = useTx();
   const { login } = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
@@ -92,24 +95,25 @@ function LoginForm({ go, push }) {
 
   return (
     <form className="fa-form" onSubmit={submit} noValidate>
-      <h1 className="fa-title">Sign In to FAF Enterprise</h1>
-      <p className="fa-sub">Access your manufacturing, sales, and supply chain dashboard</p>
+      <h1 className="fa-title">{tx('Sign In to FAF Enterprise')}</h1>
+      <p className="fa-sub">{tx('Access your manufacturing, sales, and supply chain dashboard')}</p>
       <Field id="l-email" label="Email" icon={FiMail} type="email" autoComplete="username" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errs.email} autoFocus={!saved} />
       <PasswordField id="l-pw" label="Password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} error={errs.password} />
       {needsOtp && <Field id="l-otp" label="Authenticator code" icon={FiShield} inputMode="numeric" maxLength={6} placeholder="6 digits" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} error={errs.otp} autoFocus />}
       <div className="fa-row">
-        <label className="fa-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember me</label>
-        <button type="button" className="fa-link" onClick={() => go('forgot')}>Forgot password?</button>
+        <label className="fa-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> {tx('Remember me')}</label>
+        <button type="button" className="fa-link" onClick={() => go('forgot')}>{tx('Forgot password?')}</button>
       </div>
-      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy}>{busy ? 'Signing in' : <>Sign In to Account <FiArrowRight className="fa-arrow" /></>}</button>
-      <div className="fa-or">or</div>
-      <Link to="/become-a-distributor" className="fa-btn ghost">Request Access / Register as Vendor</Link>
-      <p className="fa-foot">Multi-factor authentication supported</p>
+      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy}>{busy ? tx('Signing in') : <>{tx('Sign In to Account')} <FiArrowRight className="fa-arrow" /></>}</button>
+      <div className="fa-or">{tx('or')}</div>
+      <Link to="/become-a-distributor" className="fa-btn ghost">{tx('Request Access / Register as Vendor')}</Link>
+      <p className="fa-foot">{tx('Multi-factor authentication supported')}</p>
     </form>
   );
 }
 
 function RegisterForm({ go, push }) {
+  const tx = useTx();
   const [v, setV] = useState({ fullName: '', email: '', phone: '', password: '', confirm: '', terms: false });
   const [errs, setErrs] = useState({});
   const [busy, setBusy] = useState(false);
@@ -136,8 +140,8 @@ function RegisterForm({ go, push }) {
 
   return (
     <form className="fa-form" onSubmit={submit} noValidate>
-      <h2 className="fa-title">Create account</h2>
-      <p className="fa-sub">Join the FAF platform in a minute.</p>
+      <h2 className="fa-title">{tx('Create account')}</h2>
+      <p className="fa-sub">{tx('Join the FAF platform in a minute.')}</p>
       <Field id="r-name" label="Full name" icon={FiUser} autoComplete="name" placeholder="Abebe Kebede" value={v.fullName} onChange={set('fullName')} error={errs.fullName} autoFocus />
       <div className="fa-grid2">
         <Field id="r-email" label="Email" icon={FiMail} type="email" autoComplete="email" placeholder="you@company.com" value={v.email} onChange={set('email')} error={errs.email} />
@@ -150,13 +154,14 @@ function RegisterForm({ go, push }) {
         <label className="fa-check"><input type="checkbox" checked={v.terms} onChange={set('terms')} /> <span>I agree to the <Link to="/terms" target="_blank">Terms</Link> and <Link to="/privacy" target="_blank">Privacy Policy</Link></span></label>
       </div>
       {errs.terms && <span className="fa-err" role="alert" style={{ marginBottom: 14 }}>{errs.terms}</span>}
-      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy}>{busy ? 'Creating account' : 'Create account'}</button>
-      <p className="fa-foot"><button type="button" className="fa-link" onClick={() => go('login')}><FiArrowLeft style={{ verticalAlign: '-2px' }} /> Back to login</button></p>
+      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy}>{tx(busy ? 'Creating account' : 'Create account')}</button>
+      <p className="fa-foot"><button type="button" className="fa-link" onClick={() => go('login')}><FiArrowLeft style={{ verticalAlign: '-2px' }} /> {tx('Back to login')}</button></p>
     </form>
   );
 }
 
 function ForgotForm({ go, push }) {
+  const tx = useTx();
   const [email, setEmail] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -171,11 +176,11 @@ function ForgotForm({ go, push }) {
   };
   return (
     <form className="fa-form" onSubmit={submit} noValidate>
-      <h2 className="fa-title">Reset password</h2>
-      <p className="fa-sub">Enter your email and we will send you a link to choose a new password.</p>
+      <h2 className="fa-title">{tx('Reset password')}</h2>
+      <p className="fa-sub">{tx('Enter your email and we will send you a link to choose a new password.')}</p>
       <Field id="f-email" label="Email" icon={FiMail} type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} error={err} autoFocus />
-      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy} style={{ marginTop: 8 }}>{busy ? 'Sending' : 'Send reset link'}</button>
-      <p className="fa-foot"><button type="button" className="fa-link" onClick={() => go('login')}><FiArrowLeft style={{ verticalAlign: '-2px' }} /> Back to login</button></p>
+      <button className={`fa-btn ${busy ? 'busy' : ''}`} disabled={busy} style={{ marginTop: 8 }}>{tx(busy ? 'Sending' : 'Send reset link')}</button>
+      <p className="fa-foot"><button type="button" className="fa-link" onClick={() => go('login')}><FiArrowLeft style={{ verticalAlign: '-2px' }} /> {tx('Back to login')}</button></p>
     </form>
   );
 }

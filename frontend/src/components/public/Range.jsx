@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SectionHead } from './motion';
+import { useTx } from '../../i18n/phrases';
 import './range.css';
 
 const PHOTOS = [
@@ -14,6 +15,7 @@ const PHOTOS = [
 ];
 
 export default function Range() {
+  const tx = useTx();
   const [brand, setBrand] = useState('All');
   const [open, setOpen] = useState(null);
   useEffect(() => {
@@ -24,16 +26,16 @@ export default function Range() {
   const list = PHOTOS.filter((p) => brand === 'All' || p[1] === brand);
   return (
     <section className="lx-section"><div className="pub-container">
-      <SectionHead eyebrow="FAF and MUGO" title="Our products" />
-      <div className="lx-chips rg-chips">{['All', 'FAF', 'MUGO'].map((b) => <button type="button" key={b} className={b === brand ? 'on' : ''} onClick={() => setBrand(b)}>{b}</button>)}</div>
+      <SectionHead eyebrow={tx('FAF and MUGO')} title={tx('Our products')} />
+      <div className="lx-chips rg-chips">{['All', 'FAF', 'MUGO'].map((b) => <button type="button" key={b} className={b === brand ? 'on' : ''} onClick={() => setBrand(b)}>{tx(b)}</button>)}</div>
       <motion.div layout className="rg">
         <AnimatePresence mode="popLayout">
           {list.map(([id, , title, size]) => (
             <motion.button type="button" key={id} layout className={`rg-item ${size || ''}`} onClick={() => setOpen(id)}
               initial={{ opacity: 0, y: 50, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
               viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}>
-              <motion.img layoutId={`rg-${id}`} src={`/renders/${id}.jpg`} alt={title} loading="lazy" />
-              <span>{title}</span>
+              <motion.img layoutId={`rg-${id}`} src={`/renders/${id}.jpg`} alt={tx(title)} loading="lazy" />
+              <span>{tx(title)}</span>
             </motion.button>
           ))}
         </AnimatePresence>

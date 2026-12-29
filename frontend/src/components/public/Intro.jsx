@@ -28,7 +28,7 @@ export default function Intro() {
   }, [end]);
   useEffect(() => {
     if (!show) return undefined;
-    const id = setTimeout(close, 1900);
+    const id = setTimeout(close, 4500);
     return () => clearTimeout(id);
   }, [show]);
   if (still) return null;
@@ -38,15 +38,15 @@ export default function Intro() {
         <motion.div className="intro" onClick={close} aria-hidden="true"
           exit={end ? { clipPath: [`circle(150% at ${end.x}px ${end.y}px)`, `circle(0% at ${end.x}px ${end.y}px)`] } : undefined}
           transition={{ duration: 0.8, ease: [0.7, 0, 0.2, 1] }}>
-          <motion.i className="intro-ring" initial={{ scale: 0.2, opacity: 0.9 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 1.6, ease: 'easeOut' }} />
+          <motion.i className="intro-ring" initial={{ scale: 0.2, opacity: 0.9 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 2, ease: 'easeOut', repeat: 1 }} />
           <motion.div className="intro-word" ref={word}
             exit={end ? { x: end.dx, y: end.dy, scale: end.scale } : undefined} transition={{ duration: 0.75, ease: [0.7, 0, 0.2, 1] }}>
             {['F', 'A', 'F'].map((c, i) => (
-              <motion.span key={i} initial={{ y: '110%', rotate: 12 }} animate={{ y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 140, damping: 14, delay: 0.1 + i * 0.12 }}>{c}</motion.span>
+              <motion.span key={i} initial={{ y: '110%', rotate: 12 }} animate={{ y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 140, damping: 14, delay: 0.3 + i * 0.3 }}>{c}</motion.span>
             ))}
           </motion.div>
-          <motion.b initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.55, duration: 0.6 }} />
-          <motion.p initial={{ opacity: 0, letterSpacing: '0.8em' }} animate={{ opacity: 1, letterSpacing: '0.35em' }} transition={{ delay: 0.75, duration: 0.7 }}>SANITARY MANUFACTURING PLC</motion.p>
+          <motion.b initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.4, duration: 1 }} />
+          <motion.p initial={{ opacity: 0, letterSpacing: '0.8em' }} animate={{ opacity: 1, letterSpacing: '0.35em' }} transition={{ delay: 2, duration: 1.2 }}>SANITARY MANUFACTURING PLC</motion.p>
         </motion.div>
       )}
     </AnimatePresence>
