@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import { visibleMenu } from '../../config/menu';
 import '../../styles/dashboard-shell.css';
+import '../../styles/admin-light.css';
 
 const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
@@ -74,7 +75,7 @@ export default function AppLayout() {
   );
 
   // dark theme for the whole admin area
-  useEffect(() => { document.documentElement.dataset.theme = 'dark'; }, []);
+  useEffect(() => { document.documentElement.dataset.theme = 'light'; }, []);
 
   useEffect(() => { localStorage.setItem('faf_side', collapsed ? '1' : '0'); }, [collapsed]);
   useEffect(() => { setOpen(false); setSearchOpen(false); }, [location.pathname]);
@@ -204,7 +205,7 @@ export default function AppLayout() {
                   <div className="dx-dhead">Notifications</div>
                   {notifs.length === 0 && <div className="dx-empty">You are all caught up</div>}
                   {notifs.map((n, i) => (
-                    <div key={n.id || i} className="dx-empty" style={{ color: '#e6edf7' }}>
+                    <div key={n.id || i} className="dx-empty" style={{ color: 'var(--text)' }}>
                       {n.title || n.message || 'Notification'}
                     </div>
                   ))}

@@ -1,0 +1,53 @@
+/* Admin and portal colors: light pages, deep green sidebar, gold highlights.
+   Every rule starts with .dx-root so it wins over the older dark styles. */
+.dx-root{
+  --bg:#fff; --bg-muted:#f4f6f3; --text:#17251d; --text-muted:#5c6b61; --border:#dfe6e0;
+  --primary:#1f5c40; --primary-dark:#17452f; --primary-light:#e8f1ec; --accent:#8a6a1c; --info:#1f5c40;
+  --dx-line:#dfe6e0; --dx-panel:#fff; --dx-muted:#5c6b61; --dx-text:#17251d; --dx-blue:#1f5c40; --dx-cyan:#8a6a1c; --dx-violet:#123a28;
+  color:var(--text); background:#f4f6f3;
+}
+.dx-root .btn-primary{color:#fff}
+.dx-root .card{box-shadow:0 1px 3px rgba(18,58,40,.08)}
+
+.dx-root .dx-side{--dx-line:rgba(255,255,255,.14); --dx-muted:#bcd0c4; --dx-cyan:#e2c27a; background:#123a28; color:#fff; box-shadow:none}
+.dx-root .dx-orb{background:linear-gradient(135deg,#c9a34a,#8a6a1c); animation:none; box-shadow:none}
+.dx-root .dx-brand b{background:none; color:#e2c27a}
+.dx-root .dx-link:hover{background:rgba(255,255,255,.08)}
+.dx-root .dx-active{background:rgba(201,163,74,.28); border-color:rgba(226,194,122,.45); box-shadow:none}
+.dx-root .dx-link.active svg{filter:none}
+
+.dx-root .dx-top{background:rgba(255,255,255,.92)}
+.dx-root .dx-iconbtn, .dx-root .dx-search input{background:#fff}
+.dx-root .dx-drop{background:#fff; box-shadow:0 16px 40px rgba(18,58,40,.18)}
+.dx-root .dx-avatar{box-shadow:none}
+
+/* home */
+.dx-root .hub{--line:#dfe6e0; --muted:#5c6b61; --text:#17251d; --cyan:#8a6a1c}
+.dx-root .hub-hero{background:linear-gradient(135deg,#123a28,#1f5c40); box-shadow:none; color:#fff; --muted:#c9dbd0; --text:#fff}
+.dx-root .hub-sub{color:#d6e4db}
+.dx-root .hub-glow{background:none; color:#e2c27a}
+.dx-root .hub-pill, .dx-root .hub-find{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.28)}
+.dx-root .hub-gh h2{color:#1f5c40}
+.dx-root .hub-tile, .dx-root .hub-note{background:#fff; box-shadow:0 1px 3px rgba(18,58,40,.08)}
+.dx-root .hub-tile:hover{background:#fff; border-color:#c9a34a; box-shadow:0 10px 24px rgba(18,58,40,.14)}
+.dx-root .hub-ico{background:#e8f1ec; color:#1f5c40; box-shadow:none}
+
+/* overview, inventory, sales, portal */
+.dx-root .fx, .dx-root .inv, .dx-root .sales, .dx-root .px{--bg:#f4f6f3; --panel:#fff; --line:#dfe6e0; --text:#17251d; --muted:#5c6b61; --blue:#1f5c40; --cyan:#8a6a1c; --violet:#123a28; --green:#15803d; --red:#b91c1c; --amber:#a16207}
+.dx-root .fx{background:none; padding:0}
+.dx-root .fx::before{display:none}
+.dx-root .glass{box-shadow:0 1px 3px rgba(18,58,40,.08)}
+.dx-root .fx-glow{background:none; color:#1f5c40}
+.dx-root .stat-ico{box-shadow:none}
+.dx-root .glass.hero{background:#123a28; --text:#fff; --line:rgba(255,255,255,.2); color:#fff}
+.dx-root .hero .fx-glow{color:#e2c27a}
+.dx-root .pill{background:rgba(255,255,255,.12)}
+.dx-root .inv-tab:hover, .dx-root .inv-tab.active, .dx-root .so-tab:hover, .dx-root .so-tab.active{color:#17251d}
+.dx-root .so-step i, .dx-root .px-step i{background:#dfe6e0}
+.dx-root .px-bubble{background:#f4f6f3}
+.dx-root .px-prod:hover{box-shadow:0 10px 24px rgba(18,58,40,.14)}
+
+/* the 3D warehouse keeps a dark stage so the boxes stay visible */
+.dx-root .w3-scene{background:#123a28; --text:#fff; --muted:#bcd0c4; --line:rgba(255,255,255,.2); color:#fff}
+.dx-root .w3-tab:hover, .dx-root .w3-tab.active, .dx-root .w3-attn:hover{color:#17251d}
+.dx-root .w3-btn, .dx-root .w3-refresh{color:#17251d}

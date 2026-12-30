@@ -8,6 +8,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import '../../styles/dashboard-shell.css';
+import '../../styles/admin-light.css';
 
 const LINKS = [
   { to: '/app/portal', label: 'Dashboard', icon: FiGrid, end: true },
@@ -34,7 +35,7 @@ export default function PortalLayout() {
   const [unread, setUnread] = useState(0);
   const topRef = useRef(null);
 
-  useEffect(() => { document.documentElement.dataset.theme = 'dark'; }, []);
+  useEffect(() => { document.documentElement.dataset.theme = 'light'; }, []);
   useEffect(() => { localStorage.setItem('faf_side', collapsed ? '1' : '0'); }, [collapsed]);
   useEffect(() => { setOpen(false); }, [loc.pathname]);
 
@@ -100,7 +101,7 @@ export default function PortalLayout() {
                 <motion.div className="dx-drop right" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
                   <div className="dx-dhead">Notifications</div>
                   {notifs.length === 0 && <div className="dx-empty">You are all caught up</div>}
-                  {notifs.map((n, i) => <div key={n.id || i} className="dx-empty" style={{ color: '#e6edf7' }}>{n.title || 'Notification'}</div>)}
+                  {notifs.map((n, i) => <div key={n.id || i} className="dx-empty" style={{ color: 'var(--text)' }}>{n.title || 'Notification'}</div>)}
                   {unread > 0 && <button className="dx-row" onClick={markAll}>Mark all as read</button>}
                 </motion.div>
               )}

@@ -57,6 +57,7 @@ function Shell() {
           <Link to="/" className="pub-logo">FAF <span>Sanitary</span></Link>
           <nav className={`pub-nav ${open ? 'open' : ''}`} aria-label="Main">
             {NAV.map(([to, key, end]) => <NavLink key={to} to={to} end={end}>{t(`nav.${key}`)}</NavLink>)}
+            <NavLink to="/become-a-distributor" className="pub-nav-become">{t('nav.become')}</NavLink>
             <button type="button" className="pub-nav-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <FiSun /> : <FiMoon />}</button>
           </nav>
           <div className="pub-actions">
@@ -64,7 +65,6 @@ function Shell() {
             <button className="btn btn-sm" onClick={() => i18n.changeLanguage(lang === 'am' ? 'en' : 'am')} aria-label="Change language">{lang === 'am' ? 'EN' : 'አማ'}</button>
             <button className="btn btn-sm btn-icon pub-theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">{theme === 'dark' ? <FiSun /> : <FiMoon />}</button>
             <Link to="/login" className="btn btn-sm pub-login">{tx('Log in')}</Link>
-            <Link to="/register" className="btn btn-primary btn-sm pub-signup">{tx('Sign up')}</Link>
             <button className="btn btn-sm btn-icon pub-burger" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <FiX /> : <FiMenu />}</button>
           </div>
         </div>

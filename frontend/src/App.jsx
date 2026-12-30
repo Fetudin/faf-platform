@@ -7,7 +7,6 @@ import PublicLayout from './components/layout/PublicLayout';
 import { RequirePerm } from './components/common/PermissionGate';
 import Login from './pages/auth/Login';
 import ForgotPassword from './pages/auth/ForgotPassword';
-import Register from './pages/auth/Register';
 import ResetPassword from './pages/auth/ResetPassword';
 import StaffHome from './pages/staff/Home';
 import Profile from './pages/staff/Profile';
@@ -81,7 +80,7 @@ export default function App() {
 
       <Route path="/login" element={<Login />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/register" element={<Navigate to="/become-a-distributor" replace />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Must stay above /app: both have /app/portal/... paths and the first one wins */}
