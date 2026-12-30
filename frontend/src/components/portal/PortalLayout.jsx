@@ -17,6 +17,7 @@ const LINKS = [
   { to: '/app/portal/requests', label: 'Requests', icon: FiMessageSquare },
   { to: '/app/portal/payment-history', label: 'Payments', icon: FiCreditCard },
   { to: '/app/portal/account-statement', label: 'Statement', icon: FiList },
+  { to: '/app/portal/materials', label: 'Materials', icon: FiFileText },
   { to: '/app/portal/company', label: 'Company', icon: FiBriefcase },
   { to: '/app/portal/team', label: 'Team', icon: FiUsers },
   { to: '/app/portal/profile', label: 'My profile', icon: FiUser },

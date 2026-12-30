@@ -10,6 +10,7 @@ import GlassCard from '../../components/fx/GlassCard'
 import StatCard from '../../components/fx/StatCard'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useOverview } from '../../hooks/useOverview'
+import DashboardExtras from './DashboardExtras'
 
 const HeroScene = lazy(() => import('../../components/fx/three/HeroScene'))
 
@@ -35,8 +36,10 @@ function OverviewInner() {
         <h1 className="fx-title">Operations <span className="fx-glow">Control Center</span>
           {d.demo && <span className="fx-demo">demo data</span>}
         </h1>
-        <div className="fx-sub">{new Date().toDateString()} Â· FAF Sanitary Manufacturing PLC</div>
+        <div className="fx-sub">{new Date().toDateString()} · FAF Sanitary Manufacturing PLC</div>
       </motion.div>
+
+      <DashboardExtras />
 
       <div className="fx-grid">
         <StatCard icon={TrendingUp} label="Sales (month)" value={d.kpis.sales} prefix="ETB " delta={d.kpis.salesDelta} delay={0.05} />
@@ -135,7 +138,7 @@ function OverviewInner() {
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + i * 0.08 }}>
               <div>
                 <div style={{ fontSize: 14 }}>{r.who}</div>
-                <div style={{ fontSize: 12, color: '#8b9bb8' }}>{r.id} Â· {r.type}</div>
+                <div style={{ fontSize: 12, color: '#8b9bb8' }}>{r.id} · {r.type}</div>
               </div>
               <span className={`badge ${r.status}`}>{r.status}</span>
             </motion.div>

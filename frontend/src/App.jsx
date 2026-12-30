@@ -26,7 +26,6 @@ import PortalPaymentHistory from './pages/portal/PaymentHistory';
 import PortalAccountStatement from './pages/portal/AccountStatement';
 import PortalCompany from './pages/portal/Company';
 import PortalTeam from './pages/portal/Team';
-import DistributorRequests from './pages/admin/DistributorRequests';
 import Sales from './pages/admin/Sales';
 import Distributors from './pages/admin/Distributors';
 import Inventory from './pages/admin/Inventory';
@@ -35,6 +34,8 @@ import Overview from './pages/admin/Overview';
 import { erpRoutes } from './pages/erp/ErpRoutes';
 import { portalRoutes } from './pages/portal/PortalRoutes';
 import MySpace from './pages/staff/MySpace';
+import ErpList from './pages/erp/ErpList';
+import { PORTAL_LISTS } from './pages/erp/configs3';
 import CrudPage from './pages/admin/cms/CrudPage';
 import { RESOURCES } from './pages/admin/cms/resources';
 import InboxPage from './pages/admin/cms/InboxPage';
@@ -83,10 +84,25 @@ export default function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
+      {/* Must stay above /app: both have /app/portal/... paths and the first one wins */}
+      <Route path="/app/portal" element={<ProtectedRoute><PortalLayout /></ProtectedRoute>}>
+        <Route index element={<PortalDashboard />} />
+        <Route path="catalog" element={<PortalCatalog />} />
+        <Route path="orders" element={<PortalOrders />} />
+        <Route path="invoices" element={<PortalInvoices />} />
+        <Route path="requests" element={<PortalRequests />} />
+        <Route path="payment-history" element={<PortalPaymentHistory />} />
+        <Route path="account-statement" element={<PortalAccountStatement />} />
+        <Route path="company" element={<PortalCompany />} />
+        <Route path="team" element={<PortalTeam />} />
+        <Route path="materials" element={<ErpList config={PORTAL_LISTS.materials} />} />
+        <Route path="profile" element={<Profile />} />
+      </Route>
+
       <Route path="/app" element={<ProtectedRoute><DistributorRedirect><AppLayout /></DistributorRedirect></ProtectedRoute>}>
         <Route index element={<StaffHome />} />
         <Route path="profile" element={<Profile />} />
-        <Route path="distributor-requests" element={cms('requests:VIEW', <DistributorRequests />)} />
+        <Route path="distributor-requests" element={<Navigate to="/app/erp/requests" replace />} />
         <Route path="sales" element={cms('sales:VIEW', <Sales />)} />
         <Route path="inventory" element={cms('inventory:VIEW', <Inventory />)} />
         <Route path="warehouse-3d" element={cms('inventory:VIEW', <Warehouse3D />)} />
@@ -107,18 +123,7 @@ export default function App() {
         <Route path="cms/site-settings" element={cms('cms:VIEW', <SiteSettings />)} />
       </Route>
 
-            <Route path="/app/portal" element={<ProtectedRoute><PortalLayout /></ProtectedRoute>}>
-        <Route index element={<PortalDashboard />} />
-        <Route path="catalog" element={<PortalCatalog />} />
-        <Route path="orders" element={<PortalOrders />} />
-        <Route path="invoices" element={<PortalInvoices />} />
-        <Route path="requests" element={<PortalRequests />} />
-        <Route path="payment-history" element={<PortalPaymentHistory />} />
-        <Route path="account-statement" element={<PortalAccountStatement />} />
-        <Route path="company" element={<PortalCompany />} />
-        <Route path="team" element={<PortalTeam />} />
-        <Route path="profile" element={<Profile />} />
-      </Route><Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

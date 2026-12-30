@@ -2,12 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  FiMenu, FiLogOut, FiExternalLink, FiSearch, FiBell, FiChevronsLeft, FiChevronsRight, FiUser,
+  FiMenu, FiLogOut, FiExternalLink, FiSearch, FiBell, FiChevronsLeft, FiChevronsRight, FiUser, FiChevronDown, FiStar,
 } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import { visibleMenu } from '../../config/menu';
 import '../../styles/dashboard-shell.css';
+
+const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
+const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
+const onPage = (path, it) => (it.end ? path === it.to : path === it.to || path.startsWith(`${it.to}/`));
 
 export default function AppLayout() {
   const { user, has, logout } = useAuth();
@@ -25,6 +29,49 @@ export default function AppLayout() {
   const searchRef = useRef(null);
 
   const menu = visibleMenu(has);
+
+  // modules with their tools, plus per-user favorites and recently used (kept in this browser)
+  const groups = [];
+  menu.forEach((it) => {
+    if (it.section) groups.push({ title: it.section, items: [] });
+    else groups[groups.length - 1].items.push(it);
+  });
+  const tools = groups.flatMap((g) => g.items.map((it) => ({ ...it, group: g.title })));
+  const byPath = (list) => list.map((to) => tools.find((t) => t.to === to)).filter(Boolean);
+  const key = (name) => `faf_${name}_${(user && (user.id || user.email)) || ''}`;
+  const [favs, setFavs] = useState(() => load(key('fav'), []));
+  const [recent, setRecent] = useState(() => load(key('recent'), []));
+  const [openGroups, setOpenGroups] = useState(() => load(key('groups'), { Dashboard: true }));
+  const current = tools.find((t) => onPage(location.pathname, t));
+
+  useEffect(() => {
+    if (!current) return;
+    setOpenGroups((o) => (o[current.group] ? o : { ...o, [current.group]: true }));
+    if (current.to !== '/app') setRecent((r) => [current.to, ...r.filter((x) => x !== current.to)].slice(0, 4));
+  }, [current && current.to]);
+  useEffect(() => { save(key('fav'), favs); }, [favs]);
+  useEffect(() => { save(key('recent'), recent); }, [recent]);
+  useEffect(() => { save(key('groups'), openGroups); }, [openGroups]);
+  const toggleFav = (to) => setFavs((l) => (l.includes(to) ? l.filter((x) => x !== to) : [...l, to]));
+
+  const link = (it, prefix = '') => (
+    <div key={prefix + it.to} className="dx-item">
+      <NavLink to={it.to} end={it.end} title={collapsed ? it.label : undefined}
+        className={({ isActive }) => `dx-link ${isActive ? 'active' : ''}`}>
+        {({ isActive }) => (
+          <>
+            {isActive && !prefix && (
+              <motion.span layoutId="dx-active" className="dx-active" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+            )}
+            <it.icon />
+            <span>{it.label}</span>
+          </>
+        )}
+      </NavLink>
+      <button type="button" className={`dx-fav ${favs.includes(it.to) ? 'on' : ''}`} onClick={() => toggleFav(it.to)}
+        aria-pressed={favs.includes(it.to)} aria-label={`Favorite ${it.label}`} title="Favorite"><FiStar /></button>
+    </div>
+  );
 
   // dark theme for the whole admin area
   useEffect(() => { document.documentElement.dataset.theme = 'dark'; }, []);
@@ -72,7 +119,7 @@ export default function AppLayout() {
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return [];
-    return menu.filter((it) => !it.section && it.label.toLowerCase().includes(s)).slice(0, 7);
+    return tools.filter((it) => `${it.label} ${it.group}`.toLowerCase().includes(s)).slice(0, 12);
   }, [q, menu]);
 
   const initial = ((user && user.fullName) || '?').trim().charAt(0).toUpperCase();
@@ -88,30 +135,21 @@ export default function AppLayout() {
         </div>
 
         <nav className="dx-nav" aria-label="Main">
-          {menu.map((it, i) =>
-            it.section ? (
-              <div key={`s${i}`} className="dx-section">{it.section}</div>
-            ) : (
-              <NavLink
-                key={it.to}
-                to={it.to}
-                end={it.end}
-                title={collapsed ? it.label : undefined}
-                className={({ isActive }) => `dx-link ${isActive ? 'active' : ''}`}
-              >
-                {({ isActive }) => (
-                  <>
-                    {isActive && (
-                      <motion.span layoutId="dx-active" className="dx-active"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
-                    )}
-                    <it.icon />
-                    <span>{it.label}</span>
-                  </>
-                )}
-              </NavLink>
-            )
+          {!collapsed && byPath(favs).length > 0 && (
+            <><div className="dx-section">Favorites</div>{byPath(favs).map((it) => link(it, 'fav'))}</>
           )}
+          {!collapsed && byPath(recent).length > 0 && (
+            <><div className="dx-section">Recently used</div>{byPath(recent).map((it) => link(it, 'recent'))}</>
+          )}
+          {groups.map((g) => (
+            <div key={g.title}>
+              <button type="button" className={`dx-section dx-group ${openGroups[g.title] ? 'open' : ''}`}
+                aria-expanded={!!openGroups[g.title]} onClick={() => setOpenGroups((o) => ({ ...o, [g.title]: !o[g.title] }))}>
+                {g.title}<FiChevronDown />
+              </button>
+              {(collapsed || openGroups[g.title]) && g.items.map((it) => link(it))}
+            </div>
+          ))}
         </nav>
 
         <button className="dx-collapse" onClick={() => setCollapsed(!collapsed)}>
@@ -130,7 +168,7 @@ export default function AppLayout() {
             <input
               ref={searchRef}
               value={q}
-              placeholder="Jump to a page..."
+              placeholder="Search tools..."
               onChange={(e) => { setQ(e.target.value); setSearchOpen(true); }}
               onFocus={() => setSearchOpen(true)}
               onKeyDown={(e) => {
@@ -144,7 +182,7 @@ export default function AppLayout() {
                 {results.length === 0 && <div className="dx-empty">No page found</div>}
                 {results.map((r) => (
                   <a key={r.to} href={r.to} onClick={(e) => { e.preventDefault(); navigate(r.to); setQ(''); setSearchOpen(false); }}>
-                    <r.icon /> {r.label}
+                    <r.icon /> {r.label} <small style={{ opacity: 0.6 }}>{r.group}</small>
                   </a>
                 ))}
               </motion.div>

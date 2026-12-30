@@ -139,3 +139,20 @@
   .dx-content { padding:0; }
   .dx-root .table-wrap { overflow:visible !important; }
 }
+
+/* ---------- collapsible modules and favorites ---------- */
+.dx-group{display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 20px);padding:7px 0;margin-top:8px;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left}
+.dx-group:hover,.dx-group.open{color:var(--dx-cyan)}
+.dx-group svg{flex:0 0 auto;transform:rotate(-90deg);transition:transform .2s}
+.dx-group.open svg{transform:none}
+.dx-item{position:relative}
+.dx-item .dx-link{padding-right:34px;white-space:normal}
+.dx-fav{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;display:flex;padding:6px;background:none;border:0;cursor:pointer;color:var(--dx-muted);opacity:0}
+.dx-item:hover .dx-fav,.dx-fav:focus-visible{opacity:.8}
+.dx-fav.on{opacity:1;color:var(--dx-cyan)}
+.dx-fav.on svg{fill:currentColor}
+@media (hover:none){.dx-fav{opacity:.4}}
+.dx-side.collapsed .dx-fav{display:none}
+.dx-side.collapsed .dx-group{width:calc(100% - 28px);padding:0}
+.dx-side.collapsed .dx-group svg{display:none}
+.dx-side.collapsed .dx-item .dx-link{padding-right:0}
