@@ -14,6 +14,7 @@ const { createWithNumber } = require('../../utils/numbering');
 const { sha256, randomToken } = require('../../utils/crypto');
 const { record } = require('../audit/audit.service');
 const { DISTRIBUTOR_ROLE } = require('../../config/modules');
+const { sendMail } = require('../jobs/mailer');
 
 router.use(authenticate);
 
@@ -34,13 +35,20 @@ router.post('/applications/:id/approve', authorize('distributors', 'APPROVE'), v
     const d = await tx.distributor.create({ data: { code, name: app.companyName, tin: app.tin, contactName: app.contactName, phone: app.phone, email, region: app.region, tierId: tier ? tier.id : null, creditLimit: req.body.creditLimit } });
     const u = await tx.user.create({ data: { email, fullName: app.contactName, type: 'DISTRIBUTOR', distributorId: d.id, passwordHash: await bcrypt.hash(randomToken(), 12), roles: { create: [{ roleId: role.id }] } } });
     await tx.passwordReset.create({ data: { userId: u.id, tokenHash: sha256(token), expiresAt: new Date(Date.now() + 7 * 86400000) } });
-    await tx.job.create({ data: { type: 'EMAIL', payload: { to: email, subject: 'Your FAF distributor account', text: `Welcome to FAF. Set your password within 7 days: ${link}` } } });
     await tx.distributorApplication.update({ where: { id: app.id }, data: { status: 'APPROVED', reviewedById: req.user.id } });
     return d;
   }));
   if (env.NODE_ENV !== 'production') console.log('[DEV] Distributor set-password link:', link);
   await record(req, { action: 'APPROVE_APPLICATION', entity: 'DistributorApplication', entityId: app.id, after: { distributor: result.code } });
-  res.status(201).json({ data: { distributorId: result.id, code: result.code, email, message: 'Account created. A set-password link was queued for email.' } });
+  // Send the email now (nothing runs the queue every minute online). The same text is returned so the approver can send it by SMS.
+  const base = env.CLIENT_URL.split(',')[0].trim();
+  const text = `Hello ${app.contactName}, your FAF distributor account is approved.\nDistributor ID: ${result.code}\nLogin: ${result.code} or ${email}\nSet your password (valid 7 days): ${link}\nThen log in: ${base}/login`;
+  const mail = { to: email, subject: 'Your FAF distributor account', text };
+  let emailed = false;
+  if (process.env.SMTP_HOST) {
+    try { await sendMail(mail); emailed = true; } catch (e) { console.error('Approval email failed:', e.message); }
+  }
+  res.status(201).json({ data: { distributorId: result.id, code: result.code, email, share: { text, emailed, phone: app.phone, email, subject: mail.subject } } });
 }));
 
 const { parsePagination, pageMeta } = require('../../utils/pagination');

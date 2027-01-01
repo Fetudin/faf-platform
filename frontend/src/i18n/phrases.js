@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 
 // Amharic for text written directly in components. Unknown text stays in English.
 const AM = {
+  'Email or distributor ID': 'ኢሜይል ወይም የአከፋፋይ መለያ',
+  'Enter your email or distributor ID': 'ኢሜይልዎን ወይም የአከፋፋይ መለያዎን ያስገቡ',
   'Laundry Soap': 'የልብስ ሳሙና',
   'Extra cleaning power for clothes.': 'ለልብስ ተጨማሪ የማጽዳት ኃይል።',
   'Clothes washing soap': 'የልብስ ማጠቢያ ሳሙና',

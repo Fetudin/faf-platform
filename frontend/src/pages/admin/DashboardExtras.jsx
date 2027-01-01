@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
+import useOpenNotification from '../../hooks/useOpenNotification';
 
 const QUICK = [
   ['New order / invoices', '/app/sales', 'sales:VIEW'],
@@ -39,6 +40,7 @@ function Panel({ title, to, rows, empty, render }) {
 
 export default function DashboardExtras() {
   const { has } = useAuth();
+  const openNotification = useOpenNotification();
   const can = (p) => has(...p.split(':'));
   const sales = has('sales', 'VIEW');
   const audit = has('audit', 'VIEW');
@@ -55,7 +57,7 @@ export default function DashboardExtras() {
         {sales && <Panel title="Pending orders" to="/app/sales" rows={orders} empty="No pending orders"
           render={(o) => <><strong>{o.number}</strong> <span className="muted">{(o.distributor && o.distributor.name) || (o.customer && o.customer.name) || ''} · {words(o.status)}</span></>} />}
         <Panel title="Notifications" rows={notes} empty="You are all caught up"
-          render={(n) => <><strong>{n.title}</strong><br /><span className="muted">{n.body}</span></>} />
+          render={(n) => <div role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => openNotification(n)} onKeyDown={(e) => e.key === 'Enter' && openNotification(n)}><strong>{n.title}</strong><br /><span className="muted">{n.body}</span></div>} />
         {audit && <Panel title="Recent activity" to="/app/admin/audit" rows={activity} empty="No activity yet"
           render={(a) => <>{(a.user && a.user.fullName) || 'System'} <span className="muted">· {words(a.action)} {a.entity} · {new Date(a.createdAt).toLocaleString()}</span></>} />}
       </div>

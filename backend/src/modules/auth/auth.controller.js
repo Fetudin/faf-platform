@@ -17,7 +17,13 @@ const MAX_FAILS = 5;
 const WINDOW_MS = 15 * 60 * 1000;
 
 exports.login = asyncHandler(async (req, res) => {
-  const { email, password, otp } = req.body;
+  const { password, otp } = req.body;
+  let { email } = req.body;
+  // Distributors may type their ID (DST-001) instead of their email
+  if (/^DST-\d+$/i.test(email)) {
+    const d = await prisma.distributor.findFirst({ where: { code: email.toUpperCase() }, select: { email: true } });
+    if (d && d.email) email = d.email.toLowerCase();
+  }
   const ip = req.ip;
   const userAgent = (req.headers['user-agent'] || '').slice(0, 255);
 

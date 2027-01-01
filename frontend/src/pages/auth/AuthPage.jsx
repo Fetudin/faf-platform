@@ -78,7 +78,7 @@ function LoginForm({ go, push }) {
   const submit = async (e) => {
     e.preventDefault();
     const er = {};
-    if (!EMAIL_RE.test(email.trim())) er.email = 'Enter a valid email address';
+    if (!EMAIL_RE.test(email.trim()) && !/^DST-\d+$/i.test(email.trim())) er.email = 'Enter your email or distributor ID';
     if (!password) er.password = 'Enter your password';
     if (needsOtp && !/^\d{6}$/.test(otp)) er.otp = 'Enter the 6-digit code';
     setErrs(er);
@@ -97,7 +97,7 @@ function LoginForm({ go, push }) {
     <form className="fa-form" onSubmit={submit} noValidate>
       <h1 className="fa-title">{tx('Sign In to FAF Enterprise')}</h1>
       <p className="fa-sub">{tx('Access your manufacturing, sales, and supply chain dashboard')}</p>
-      <Field id="l-email" label="Email" icon={FiMail} type="email" autoComplete="username" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errs.email} autoFocus={!saved} />
+      <Field id="l-email" label="Email or distributor ID" icon={FiMail} type="text" autoCapitalize="none" autoComplete="username" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errs.email} autoFocus={!saved} />
       <PasswordField id="l-pw" label="Password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} error={errs.password} />
       {needsOtp && <Field id="l-otp" label="Authenticator code" icon={FiShield} inputMode="numeric" maxLength={6} placeholder="6 digits" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} error={errs.otp} autoFocus />}
       <div className="fa-row">

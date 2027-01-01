@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
+import useOpenNotification from '../../hooks/useOpenNotification';
 import '../../styles/dashboard-shell.css';
 import '../../styles/admin-light.css';
 
@@ -27,6 +28,7 @@ const LINKS = [
 export default function PortalLayout() {
   const { user, logout } = useAuth();
   const loc = useLocation();
+  const openNotification = useOpenNotification();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(localStorage.getItem('faf_side') === '1');
   const [bell, setBell] = useState(false);
@@ -101,7 +103,7 @@ export default function PortalLayout() {
                 <motion.div className="dx-drop right" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
                   <div className="dx-dhead">Notifications</div>
                   {notifs.length === 0 && <div className="dx-empty">You are all caught up</div>}
-                  {notifs.map((n, i) => <div key={n.id || i} className="dx-empty" style={{ color: 'var(--text)' }}>{n.title || 'Notification'}</div>)}
+                  {notifs.map((n, i) => <button type="button" key={n.id || i} className="dx-row" onClick={() => { setBell(false); openNotification(n); setTimeout(loadNotifs, 800); }}>{n.title || 'Notification'}</button>)}
                   {unread > 0 && <button className="dx-row" onClick={markAll}>Mark all as read</button>}
                 </motion.div>
               )}

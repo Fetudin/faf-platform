@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FiDownload, FiPlus } from 'react-icons/fi';
 import { downloadPdf, fetchAll, textOf } from '../../lib/pdf';
 import { ReportPicker, loadStaff } from '../../components/attendance/Attendance';
@@ -9,6 +9,9 @@ import ConfirmDialog from '../../components/common/ConfirmDialog';
 import Pagination from '../../components/common/Pagination';
 import TableState from '../../components/common/TableState';
 import FormModal from './FormModal';
+import { useLocation } from 'react-router-dom';
+import RecordDetail from './RecordDetail';
+import ShareLogin from './ShareLogin';
 
 export const money = (n) => `${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB`;
 export const day = (d) => (d ? new Date(d).toLocaleDateString('en-GB') : '-');
@@ -33,6 +36,11 @@ export default function ErpList({ config }) {
   const [ask, setAsk] = useState(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState(null);
+  const [share, setShare] = useState(null);
+  const location = useLocation();
+  const find = location.state && location.state.find;
+  const shown = useRef('');
 
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -43,6 +51,12 @@ export default function ErpList({ config }) {
     } catch (e) { setError(errMsg(e)); } finally { setLoading(false); }
   }, [config, page]);
   useEffect(() => { load(); }, [load]);
+  // opened from a notification: show the record it talks about
+  useEffect(() => {
+    if (!find || shown.current === location.key) return;
+    const hit = rows.find((r) => [r.number, r.companyName, r.code].some((v) => v && find.includes(v)));
+    if (hit) { shown.current = location.key; setView(hit); }
+  }, [rows, location.key]);
 
   const run = async () => {
     setBusy(true);
@@ -58,7 +72,8 @@ export default function ErpList({ config }) {
   };
   const submitForm = async (vals) => {
     const body = form.def.build ? form.def.build(vals, form.row) : vals;
-    await api[form.def.method || 'post'](form.def.endpoint(form.row), body);
+    const res = await api[form.def.method || 'post'](form.def.endpoint(form.row), body);
+    if (res.data && res.data.data && res.data.data.share) setShare(res.data.data.share);
     toast.success('Saved');
     load();
   };
@@ -94,7 +109,7 @@ export default function ErpList({ config }) {
               {loading || error || !rows.length ? (
                 <TableState cols={config.columns.length + (hasRowActions ? 1 : 0)} loading={loading} error={error} onRetry={load} emptyText="Nothing here yet." />
               ) : rows.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} className="clickable" onClick={(e) => { if (!e.target.closest('button, a, input, select')) setView(r); }}>
                   {config.columns.map((c) => <td key={c.label}>{c.render(r)}</td>)}
                   {hasRowActions && (
                     <td><div className="row-actions">
@@ -109,6 +124,12 @@ export default function ErpList({ config }) {
         </div>
         <Pagination meta={meta} onPage={setPage} />
       </div>
+      {view && <RecordDetail config={config} row={view} onClose={() => setView(null)}
+        actions={[
+          ...forms.filter((x) => !x.when || x.when(view)).map((x) => ({ label: x.label, run: () => openForm(x, view) })),
+          ...acts.filter((x) => !x.when || x.when(view)).map((x) => ({ label: x.label, danger: x.danger, run: () => setAsk({ action: x, row: view }) })),
+        ]} />}
+      {share && <ShareLogin share={share} onClose={() => setShare(null)} />}
       {ask && <ConfirmDialog danger={ask.action.danger} title={ask.action.label} message={`${ask.action.label}: are you sure?`} confirmText={ask.action.label} busy={busy} onConfirm={run} onCancel={() => setAsk(null)} />}
       {form && <FormModal title={form.def.title || form.def.label} fields={form.fields} initial={form.initial} onSubmit={submitForm} onClose={() => setForm(null)} />}
     </>

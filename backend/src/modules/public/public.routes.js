@@ -196,7 +196,7 @@ router.post('/job-applications', formLimiter, validate({ body: v.jobApplicationF
 router.post('/distributor-applications', formLimiter, validate({ body: v.distributorForm }), formGuard, asyncHandler(async (req, res) => {
   const { companyName, contactName, email, phone, tin, region, message } = req.body;
   await prisma.distributorApplication.create({ data: { companyName, contactName, email, phone, tin, region, message } });
-  await notifyPermission('cms', 'VIEW', { title: 'New distributor application', body: companyName, link: '/app/cms/distributor-applications' });
+  await notifyPermission('distributors', 'APPROVE', { title: 'New distributor application', body: companyName, link: '/app/erp/distributors/applications' });
   res.status(201).json({ data: { ok: true } });
 }));
 

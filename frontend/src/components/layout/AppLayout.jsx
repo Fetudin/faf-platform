@@ -7,6 +7,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import { visibleMenu } from '../../config/menu';
+import useOpenNotification from '../../hooks/useOpenNotification';
 import '../../styles/dashboard-shell.css';
 import '../../styles/admin-light.css';
 
@@ -30,6 +31,12 @@ export default function AppLayout() {
   const searchRef = useRef(null);
 
   const menu = visibleMenu(has);
+  const openNotification = useOpenNotification();
+  const pick = (n) => {
+    setBellOpen(false);
+    setNotifs((l) => l.map((x) => (x.id === n.id ? { ...x, readAt: x.readAt || new Date().toISOString() } : x)));
+    openNotification(n);
+  };
 
   // modules with their tools, plus per-user favorites and recently used (kept in this browser)
   const groups = [];
@@ -205,9 +212,10 @@ export default function AppLayout() {
                   <div className="dx-dhead">Notifications</div>
                   {notifs.length === 0 && <div className="dx-empty">You are all caught up</div>}
                   {notifs.map((n, i) => (
-                    <div key={n.id || i} className="dx-empty" style={{ color: 'var(--text)' }}>
-                      {n.title || n.message || 'Notification'}
-                    </div>
+                    <button type="button" key={n.id || i} className="dx-row" onClick={() => pick(n)}>
+                      <span style={{ fontWeight: n.readAt ? 400 : 700 }}>{n.title || n.message || 'Notification'}
+                        {n.body && <small style={{ display: 'block', fontWeight: 400, opacity: 0.65 }}>{n.body}</small>}</span>
+                    </button>
                   ))}
                 </motion.div>
               )}
